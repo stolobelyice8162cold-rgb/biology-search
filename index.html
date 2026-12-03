@@ -299,6 +299,45 @@ aside h2{font-size:13px;margin:0 0 10px;letter-spacing:.05em;color:var(--muted);
 footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 footer p{margin:4px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- 検索式の組み立て ---------- */
+.builder{margin-top:16px;overflow:hidden}
+.builder>details>summary{cursor:pointer;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-weight:700;list-style:none}
+.builder>details>summary::-webkit-details-marker{display:none}
+.builder>details>summary::before{content:'▸';color:var(--accent)}
+.builder>details[open]>summary::before{content:'▾'}
+.builder summary small{font-weight:400;color:var(--muted);font-size:12px}
+.bld-count{margin-left:auto;font-size:12px;color:var(--accent);font-weight:700}
+.bld-body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.bld-sec{padding-top:14px}
+.bld-sec+.bld-sec{margin-top:14px;border-top:1px dashed var(--line)}
+.bld-sec h3{font-size:13.5px;margin:0 0 4px}
+.bld-sec .hint{margin:0 0 8px}
+.bld-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.bld-tabs button{border:1px solid var(--line);background:var(--panel-2);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.bld-tabs button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.bld-tabs button b{margin-left:6px;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:0 7px;font-size:11px}
+.bld-pref{display:grid;grid-template-columns:minmax(6.5em,auto) 1fr;gap:6px 10px;align-items:start;padding:3px 0}
+.bld-kyu{display:flex;flex-wrap:wrap;gap:6px}
+.bld-kyu .chip{font-size:12.5px;padding:3px 10px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip.on:hover{color:var(--accent-ink)}
+.builder .chips+.chips{margin-top:6px}
+.bld-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.bld-row input{flex:1 1 220px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);min-width:0}
+.preset{display:inline-flex;align-items:center}
+.preset-del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 6px}
+.preset-del:hover{color:var(--err)}
+#listInput{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);resize:vertical}
+.list-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.list-table{overflow-x:auto;margin-top:6px;border:1px solid var(--line);border-radius:8px}
+.list-table table{border-collapse:collapse;width:100%;font-size:13px}
+.list-table th,.list-table td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;white-space:nowrap}
+.list-table tbody tr:last-child>*{border-bottom:0}
+.list-table thead th{background:var(--panel-2);font-size:12px;color:var(--muted)}
+.bld-preview{padding:12px 16px;border-top:1px solid var(--line);background:var(--panel-2);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px}
+.bld-preview[hidden]{display:none}
+.bld-preview code{flex:1 1 300px;word-break:break-all;font-family:inherit}
+@media (max-width:600px){.bld-pref{grid-template-columns:1fr}.bld-pref>.chip{justify-self:start}}
 </style>
 </head>
 <body>
@@ -354,6 +393,52 @@ footer p{margin:4px 0}
       <div class="chips" id="suggestChips"></div>
     </div>
   </div>
+
+  <section class="panel builder" aria-label="検索式を組み立てる">
+    <details id="bldBox">
+      <summary><span>検索式を組み立てる</span><small>地域・旧国名・記録の種類・学名の異名を、外部サイトへ渡す検索語に足します</small><span class="bld-count" id="bldCount"></span></summary>
+      <div class="bld-body">
+        <div class="bld-sec">
+          <h3>地域（都道府県・旧国名）</h3>
+          <p class="hint">複数選ぶと「または（OR）」でつなぎます。旧国名は古い文献を探すための目安で、今の県境と完全には一致しません。</p>
+          <div class="bld-tabs" id="regionTabs"></div>
+          <div id="regionBody"></div>
+        </div>
+        <div class="bld-sec">
+          <h3>記録の種類</h3>
+          <p class="hint">複数選ぶと「または（OR）」でつなぎます。英語は海外の論文向けです。</p>
+          <div class="chips" id="recJa"></div>
+          <div class="chips" id="recEn"></div>
+        </div>
+        <div class="bld-sec">
+          <h3>学名の異名（シノニム）</h3>
+          <p class="hint" id="synHint"></p>
+          <div class="chips" id="synChips"></div>
+        </div>
+        <div class="bld-sec">
+          <h3>種名リストからまとめて開く</h3>
+          <p class="hint">1行に1種（和名か学名）を入れると、種ごとに各サイトを開くボタンを並べます。件数は調べず、リンクを作るだけです（最大100種）。</p>
+          <textarea id="listInput" rows="4" placeholder="ウバタマムシ&#10;タマムシ&#10;Chrysochroa fulgidissima"></textarea>
+          <div class="list-actions">
+            <button class="btn" type="button" id="listMake">リンク表を作る</button>
+            <label class="toggle"><input type="checkbox" id="listDeco" checked>上で選んだ地域・記録の種類も付ける（文献サイトのみ）</label>
+          </div>
+          <div id="listTable"></div>
+        </div>
+        <div class="bld-sec">
+          <h3>よく使う組み合わせ</h3>
+          <p class="hint">今の検索語と、選んだ地域・記録の種類・異名を名前を付けて保存します。保存先はこのブラウザの中だけです。</p>
+          <div class="bld-row"><input type="text" id="presetName" placeholder="例：タマムシ科×北陸×記録"><button class="btn" type="button" id="presetSave">今の条件を保存</button></div>
+          <div class="chips" id="presetList"></div>
+        </div>
+      </div>
+    </details>
+    <div class="bld-preview" id="bldPreview" hidden>
+      <strong>外部サイトに渡す検索式：</strong><code id="bldPreviewText"></code>
+      <button class="btn" type="button" id="bldCopy">検索式をコピー</button>
+      <button class="btn ghost" type="button" id="bldClear">選択をすべて解除</button>
+    </div>
+  </section>
 
   <section class="panel controls" aria-label="検索設定">
     <div class="ctl-row">
@@ -456,11 +541,16 @@ footer p{margin:4px 0}
         <div id="extLinks"></div>
         <p class="hint">クリックすると、入力中のキーワードで各サイトの検索結果が新しいタブで開きます。</p>
       </div>
+      <div class="panel external-panel">
+        <h2>自分のツール</h2>
+        <div class="linklist" id="myTools"></div>
+      </div>
       <div class="panel">
         <h2>使い方のコツ</h2>
         <p class="hint" style="margin:0 0 8px">・和名で引くと、学名の候補が上に出ます。学名で引き直すと海外の論文を見つけやすくなります。</p>
         <p class="hint" style="margin:0 0 8px">・一般Web・SNSへのリンクは、判明した和名と学名をまとめた検索式に自動で切り替わります。</p>
-        <p class="hint" style="margin:0">・★を付けた項目は「お気に入り」タブにまとまり、CSV・BibTeX で書き出せます。</p>
+        <p class="hint" style="margin:0 0 8px">・★を付けた項目は「お気に入り」タブにまとまり、CSV・BibTeX で書き出せます。</p>
+        <p class="hint" style="margin:0">・「検索式を組み立てる」で選んだ地域や記録の種類は、右の外部サイトへのリンクとGoogle小窓にだけ反映されます。サイト内の結果一覧は変わりません。</p>
       </div>
     </aside>
   </div>
@@ -496,7 +586,13 @@ const CONFIG = {
   siteUrl: '',
   contactEmail: '',
   proxyUrl: '',
-  googleCx: 'a44df044f8a734316'
+  googleCx: 'a44df044f8a734316',
+  // 「自分のツール」に出す近道 [表示名, URL, 補足]
+  myTools: [
+    ['昆虫発生期・分布データベース', 'https://claude.ai/artifact/VAB68k3ZZTQJwhi12Np7v7', 'Claude'],
+    ['富山県産昆虫 採集記録・標本ラベル作成', 'https://docs.google.com/spreadsheets/d/1rlwbEjuljRGLhZJusKS9PfgRX_a2YeD1tNZ7_qAbR0A/edit', 'Googleスプレッドシート'],
+    ['富山県産タマムシ科 文献記録一覧', 'https://docs.google.com/spreadsheets/d/1jLd3YtcH20oFBO7qcIG-ie6q91mgrIQ-E2NXez9kKcg/edit', 'Googleスプレッドシート']
+  ]
 };
 
 /* ============================================================
@@ -1137,6 +1233,255 @@ function renderAll() {
   $('#tail').innerHTML = tail.join('');
 }
 
+/* ============================================================
+   7b. 検索式の組み立て（地域・記録語・異名）・絞り込みリンク・種名リスト・保存・近道
+   すべて「外部サイトへ渡す検索語やリンク」を作るだけで、結果は取り込まない
+   ============================================================ */
+// [都道府県名, 検索語, 地方, 旧国名, iNaturalistのplace_id, GBIFのgadm_gid]
+const PREFS = [
+  ['北海道','北海道','北海道',['渡島','後志','胆振','石狩','天塩','北見','日高','十勝','釧路','根室','千島'],13078,'JPN.12_1'],
+  ['青森県','青森','東北',['陸奥'],13075,'JPN.3_1'],
+  ['岩手県','岩手','東北',['陸中','陸奥'],10916,'JPN.16_1'],
+  ['宮城県','宮城','東北',['陸前','陸奥'],10923,'JPN.24_1'],
+  ['秋田県','秋田','東北',['羽後','出羽'],10906,'JPN.2_1'],
+  ['山形県','山形','東北',['羽前','出羽'],10939,'JPN.45_1'],
+  ['福島県','福島','東北',['磐城','岩代','陸奥'],10910,'JPN.8_1'],
+  ['茨城県','茨城','関東',['常陸','下総'],10914,'JPN.14_1'],
+  ['栃木県','栃木','関東',['下野'],10934,'JPN.39_1'],
+  ['群馬県','群馬','関東',['上野'],10912,'JPN.10_1'],
+  ['埼玉県','埼玉','関東',['武蔵'],10931,'JPN.35_1'],
+  ['千葉県','千葉','関東',['上総','下総','安房'],10907,'JPN.4_1'],
+  ['東京都','東京','関東',['武蔵'],10935,'JPN.41_1'],
+  ['神奈川県','神奈川','関東',['相模','武蔵'],10918,'JPN.19_1'],
+  ['新潟県','新潟','中部',['越後','佐渡'],13081,'JPN.29_1'],
+  ['富山県','富山','中部',['越中'],10937,'JPN.43_1'],
+  ['石川県','石川','中部',['加賀','能登'],10915,'JPN.15_1'],
+  ['福井県','福井','中部',['越前','若狭'],10908,'JPN.6_1'],
+  ['山梨県','山梨','中部',['甲斐'],10940,'JPN.47_1'],
+  ['長野県','長野','中部',['信濃'],10925,'JPN.26_1'],
+  ['岐阜県','岐阜','中部',['美濃','飛騨'],10911,'JPN.9_1'],
+  ['静岡県','静岡','中部',['駿河','遠江','伊豆'],13084,'JPN.38_1'],
+  ['愛知県','愛知','中部',['尾張','三河'],10905,'JPN.1_1'],
+  ['三重県','三重','近畿',['伊勢','伊賀','志摩','紀伊'],10922,'JPN.23_1'],
+  ['滋賀県','滋賀','近畿',['近江'],10932,'JPN.36_1'],
+  ['京都府','京都','近畿',['山城','丹波','丹後'],10921,'JPN.22_1'],
+  ['大阪府','大阪','近畿',['摂津','河内','和泉'],10929,'JPN.33_1'],
+  ['兵庫県','兵庫','近畿',['播磨','但馬','淡路','摂津','丹波'],10913,'JPN.13_1'],
+  ['奈良県','奈良','近畿',['大和'],10926,'JPN.28_1'],
+  ['和歌山県','和歌山','近畿',['紀伊'],10938,'JPN.44_1'],
+  ['鳥取県','鳥取','中国',['因幡','伯耆'],10936,'JPN.42_1'],
+  ['島根県','島根','中国',['出雲','石見','隠岐'],13083,'JPN.37_1'],
+  ['岡山県','岡山','中国',['備前','備中','美作'],10928,'JPN.31_1'],
+  ['広島県','広島','中国',['安芸','備後'],13077,'JPN.11_1'],
+  ['山口県','山口','中国',['周防','長門'],13085,'JPN.46_1'],
+  ['徳島県','徳島','四国',['阿波'],10933,'JPN.40_1'],
+  ['香川県','香川','四国',['讃岐'],10917,'JPN.17_1'],
+  ['愛媛県','愛媛','四国',['伊予'],13076,'JPN.5_1'],
+  ['高知県','高知','四国',['土佐'],10919,'JPN.20_1'],
+  ['福岡県','福岡','九州・沖縄',['筑前','筑後','豊前'],10909,'JPN.7_1'],
+  ['佐賀県','佐賀','九州・沖縄',['肥前'],10930,'JPN.34_1'],
+  ['長崎県','長崎','九州・沖縄',['肥前','壱岐','対馬'],13080,'JPN.27_1'],
+  ['熊本県','熊本','九州・沖縄',['肥後'],10920,'JPN.21_1'],
+  ['大分県','大分','九州・沖縄',['豊後','豊前'],10927,'JPN.30_1'],
+  ['宮崎県','宮崎','九州・沖縄',['日向'],10924,'JPN.25_1'],
+  ['鹿児島県','鹿児島','九州・沖縄',['薩摩','大隅'],13079,'JPN.18_1'],
+  ['沖縄県','沖縄','九州・沖縄',['琉球'],13082,'JPN.32_1']
+];
+const REGIONS = PREFS.reduce((a, p) => (a.indexOf(p[2]) < 0 ? a.concat(p[2]) : a), []);
+const INAT_JAPAN = 6737;
+const REC_JA = ['採集記録', '分布記録', '記録', '新産地', '追加記録', '初記録', '採集例', '生息確認', '目録', '分布'];
+const REC_EN = ['new record', 'distribution', 'occurrence', 'checklist', 'Japan'];
+const LIST_SITES = [ // [表示名, URL, 地域・記録語を付けるか]
+  ['J-STAGE', 'https://www.jstage.jst.go.jp/result/global/-char/ja?globalSearchKey={q}', true],
+  ['CiNii', 'https://cir.nii.ac.jp/all?q={q}', true],
+  ['国会図書館', 'https://ndlsearch.ndl.go.jp/search?cs=bib&keyword={q}', true],
+  ['Scholar', 'https://scholar.google.com/scholar?hl=ja&q={q}', true],
+  ['GBIF', 'https://www.gbif.org/species/search?q={q}', false],
+  ['iNaturalist', 'https://www.inaturalist.org/search?q={q}', false],
+  ['BHL', 'https://www.biodiversitylibrary.org/search?searchTerm={q}', false]
+];
+const bld = { places: new Set(), recs: new Set(), syns: new Set(), region: '中部' };
+const PRESET_KEY = 'is:presets';
+let presets = store.get(PRESET_KEY, []);
+if (!Array.isArray(presets)) presets = [];
+
+function grp(a) { return a.length === 1 ? a[0] : '(' + a.join(' OR ') + ')'; }
+function qTerm(s) { return /\s/.test(s) ? quoteTerm(s) : s; }
+function withSynonyms(q, syns) {
+  if (!syns.length || !q) return q;
+  const add = syns.map(quoteTerm).join(' OR ');
+  const m = q.match(/^\(([^()]*)\)(.*)$/);
+  if (m) return '(' + m[1] + ' OR ' + add + ')' + m[2];
+  const sci = state.gbif && state.gbif.sci;
+  if (sci && q.toLowerCase().indexOf(sci.toLowerCase()) === 0) return '(' + quoteTerm(sci) + ' OR ' + add + ')' + q.slice(sci.length);
+  return '(' + quoteTerm(q) + ' OR ' + add + ')';
+}
+function decorate(q, noSyn) {
+  if (!q) return q;
+  let out = noSyn ? q : withSynonyms(q, Array.from(bld.syns));
+  const p = Array.from(bld.places), r = Array.from(bld.recs);
+  if (p.length) out += ' ' + grp(p);
+  if (r.length) out += ' ' + grp(r.map(qTerm));
+  return out;
+}
+function bldTotal() { return bld.places.size + bld.recs.size + bld.syns.size; }
+function chipBtn(attr, v, label, on) {
+  return '<button type="button" class="chip' + (on ? ' on' : '') + '" ' + attr + '="' + esc(v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label || v) + '</button>';
+}
+
+function renderRegion() {
+  $('#regionTabs').innerHTML = REGIONS.map(r => {
+    const n = PREFS.filter(p => p[2] === r && (bld.places.has(p[1]) || p[3].some(k => bld.places.has(k)))).length;
+    return '<button type="button" class="' + (r === bld.region ? 'on' : '') + '" data-region="' + esc(r) + '">' + esc(r) + (n ? '<b>' + n + '</b>' : '') + '</button>';
+  }).join('');
+  $('#regionBody').innerHTML = PREFS.filter(p => p[2] === bld.region).map(p =>
+    '<div class="bld-pref">' + chipBtn('data-place', p[1], p[0], bld.places.has(p[1])) +
+    '<span class="bld-kyu">' + p[3].map(k => chipBtn('data-place', k, k, bld.places.has(k))).join('') + '</span></div>').join('');
+}
+function renderRecs() {
+  $('#recJa').innerHTML = REC_JA.map(w => chipBtn('data-rec', w, w, bld.recs.has(w))).join('');
+  $('#recEn').innerHTML = REC_EN.map(w => chipBtn('data-rec', w, w, bld.recs.has(w))).join('');
+}
+function renderSyns() {
+  const g = state.gbif, box = $('#synChips'), hint = $('#synHint');
+  if (!g) { box.innerHTML = ''; hint.textContent = '学名が分かる種を検索すると、GBIFに登録された異名（古い学名など）がここに出ます。選んだ異名は、元の名前と「または（OR）」でつなぎます。'; return; }
+  if (g.loading) { box.innerHTML = ''; hint.textContent = '「' + g.sci + '」の異名をGBIFで調べています…'; return; }
+  if (g.error) { box.innerHTML = ''; hint.textContent = 'GBIFに問い合わせできませんでした。時間をおいて検索し直してください。'; return; }
+  if (!g.syns.length) { box.innerHTML = ''; hint.textContent = '「' + g.sci + '」には、GBIFに登録された異名がありません。'; return; }
+  hint.textContent = '「' + g.sci + '」の異名（GBIFの分類体系による。日本の文献での扱いと異なる場合があります）。選んだものを元の名前と「または（OR）」でつなぎます。';
+  box.innerHTML = g.syns.map(s => chipBtn('data-syn', s, s, bld.syns.has(s))).join('');
+}
+function renderPresets() {
+  $('#presetList').innerHTML = presets.length ? presets.map((p, i) =>
+    '<span class="preset"><button type="button" class="chip" data-preset="' + i + '">' + esc(p.name) + '</button>' +
+    '<button type="button" class="preset-del" data-preset-del="' + i + '" aria-label="「' + esc(p.name) + '」を削除">×</button></span>').join('')
+    : '<span class="hint" style="margin:0">まだ保存した組み合わせはありません。</span>';
+}
+function renderPreview() {
+  const n = bldTotal();
+  $('#bldCount').textContent = n ? n + '件選択中' : '';
+  const box = $('#bldPreview');
+  if (!n) { box.hidden = true; return; }
+  box.hidden = false;
+  const base = baseWebQuery();
+  $('#bldPreviewText').textContent = decorate(base || '（検索語）');
+}
+function refreshBuilt() {
+  renderRegion(); renderRecs(); renderSyns(); renderPreview();
+  renderExternal(); renderWebDialogState();
+}
+
+async function lookupGbif(sci) {
+  if (!sci) { state.gbif = null; renderSyns(); renderExternal(); return; }
+  const rid = state.runId;
+  state.gbif = { sci: sci, loading: true, syns: [] };
+  renderSyns();
+  try {
+    const m = await getJSON('https://api.gbif.org/v1/species/match?name=' + encodeURIComponent(sci));
+    const key = m.acceptedUsageKey || m.usageKey;
+    let syns = [];
+    if (key && m.matchType !== 'NONE') {
+      const s = await getJSON('https://api.gbif.org/v1/species/' + key + '/synonyms?limit=100');
+      syns = (s.results || []).map(x => x.canonicalName).filter(Boolean);
+      syns = syns.filter((v, i) => syns.indexOf(v) === i && v.toLowerCase() !== sci.toLowerCase());
+    }
+    if (rid !== state.runId) return;
+    state.gbif = { sci: m.canonicalName || sci, key: (m.matchType !== 'NONE') ? key : null, syns: syns };
+  } catch (e) {
+    if (rid !== state.runId) return;
+    state.gbif = { sci: sci, error: true, syns: [] };
+  }
+  renderSyns(); renderPreview(); renderExternal();
+}
+function sciFromSearch(q) {
+  const t = state.taxon;
+  if (t && t.name && /^[A-Z][a-z-]+( [a-z-]+){0,2}$/.test(t.name)) return t.name;
+  const m = String(q || '').match(/^([A-Z][a-z-]+ [a-z-]+(?: [a-z-]+)?)/);
+  return m ? m[1] : '';
+}
+
+function selectedPrefs() { return PREFS.filter(p => bld.places.has(p[1])); }
+function condLinks() {
+  const out = [], g = state.gbif, t = state.taxon, pr = selectedPrefs();
+  const names = pr.map(p => p[1]).join('・');
+  if (g && g.key) {
+    out.push(['GBIF 日本の記録一覧', 'https://www.gbif.org/occurrence/search?taxon_key=' + g.key + '&country=JP', '記録・標本']);
+    out.push(['GBIF 日本の記録を地図で', 'https://www.gbif.org/occurrence/map?taxon_key=' + g.key + '&country=JP', '地図']);
+    if (pr.length) out.push(['GBIF ' + names + 'の記録', 'https://www.gbif.org/occurrence/search?taxon_key=' + g.key + pr.map(p => '&gadm_gid=' + p[5]).join(''), '選んだ都道府県']);
+  }
+  if (t && t.id) {
+    out.push(['iNaturalist 日本の観察', 'https://www.inaturalist.org/observations?taxon_id=' + t.id + '&place_id=' + INAT_JAPAN, '観察・写真']);
+    if (pr.length) out.push(['iNaturalist ' + names + 'の観察', 'https://www.inaturalist.org/observations?taxon_id=' + t.id + '&place_id=' + pr.map(p => p[4]).join(','), '選んだ都道府県']);
+  }
+  return out;
+}
+
+function makeListTable() {
+  const names = $('#listInput').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const uniq = names.filter((v, i) => names.indexOf(v) === i).slice(0, 100);
+  const box = $('#listTable');
+  if (!uniq.length) { box.innerHTML = '<p class="hint">種名を1行に1つずつ入れてください。</p>'; return; }
+  const deco = $('#listDeco').checked;
+  box.innerHTML = '<p class="hint">' + uniq.length + '種' + (names.length > 100 ? '（101行目以降は省略）' : '') + '。リンクを押すと新しいタブで開きます。件数は調べていません。</p>' +
+    '<div class="list-table"><table><thead><tr><th>種名</th>' + LIST_SITES.map(s => '<th>' + esc(s[0]) + '</th>').join('') + '</tr></thead><tbody>' +
+    uniq.map(n => '<tr><th scope="row">' + esc(n) + '</th>' + LIST_SITES.map(s => {
+      const q = (deco && s[2]) ? decorate(n, true) : n;
+      return '<td><a href="' + esc(s[1].replace('{q}', encodeURIComponent(q))) + '" target="_blank" rel="noopener noreferrer">開く</a></td>';
+    }).join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+
+function renderMyTools() {
+  const list = CONFIG.myTools || [];
+  $('#myTools').innerHTML = list.map(t => '<a href="' + esc(t[1]) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(t[0]) + '</span><small>' + esc(t[2]) + '</small></a>').join('');
+}
+
+function initBuilder() {
+  renderRegion(); renderRecs(); renderSyns(); renderPresets(); renderPreview(); renderMyTools();
+  $('#regionTabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-region]');
+    if (b) { bld.region = b.dataset.region; renderRegion(); }
+  });
+  $('#bldBox').addEventListener('click', e => {
+    const c = e.target.closest('[data-place],[data-rec],[data-syn]');
+    if (!c) return;
+    const [set, v] = c.dataset.place ? [bld.places, c.dataset.place] : c.dataset.rec ? [bld.recs, c.dataset.rec] : [bld.syns, c.dataset.syn];
+    if (set.has(v)) set.delete(v); else set.add(v);
+    refreshBuilt();
+  });
+  $('#bldClear').addEventListener('click', () => { bld.places.clear(); bld.recs.clear(); bld.syns.clear(); refreshBuilt(); });
+  $('#bldCopy').addEventListener('click', async () => {
+    const t = $('#bldPreviewText').textContent, b = $('#bldCopy');
+    try { await navigator.clipboard.writeText(t); b.textContent = 'コピーしました'; setTimeout(() => { b.textContent = '検索式をコピー'; }, 1600); }
+    catch (e) { window.prompt('組み立てた検索式です（コピーしてお使いください）', t); }
+  });
+  $('#presetSave').addEventListener('click', () => {
+    const name = $('#presetName').value.trim();
+    const q = $('#q').value.trim() || state.q || '';
+    if (!q && !bldTotal()) { alert('検索語を入れるか、地域・記録語を選んでから保存してください。'); return; }
+    const p = { name: name || (q || '条件') + (bld.places.size ? '×' + Array.from(bld.places).join('・') : ''), q: q,
+      places: Array.from(bld.places), recs: Array.from(bld.recs), syns: Array.from(bld.syns) };
+    presets = presets.filter(x => x.name !== p.name).concat(p).slice(-50);
+    store.set(PRESET_KEY, presets); $('#presetName').value = ''; renderPresets();
+  });
+  $('#presetList').addEventListener('click', e => {
+    const d = e.target.closest('[data-preset-del]');
+    if (d) {
+      const p = presets[+d.dataset.presetDel];
+      if (p && window.confirm('「' + p.name + '」を削除しますか？')) { presets.splice(+d.dataset.presetDel, 1); store.set(PRESET_KEY, presets); renderPresets(); }
+      return;
+    }
+    const b = e.target.closest('[data-preset]');
+    if (!b) return;
+    const p = presets[+b.dataset.preset];
+    if (!p) return;
+    bld.places = new Set(p.places || []); bld.recs = new Set(p.recs || []); bld.pendingSyns = p.syns || [];
+    bld.syns = new Set();
+    if (p.q) { $('#q').value = p.q; runSearch(p.q); }
+    refreshBuilt();
+  });
+  $('#listMake').addEventListener('click', makeListTable);
+}
+
 /* --- 外部サイトへの検索リンク --------------------------------- */
 const EXT_GROUPS = [
   ['一般Web検索', [
@@ -1167,15 +1512,27 @@ const EXT_GROUPS = [
     ['ブログ・観察記録', 'https://www.google.com/search?q={q}+%28%E3%83%96%E3%83%AD%E3%82%B0+OR+%E8%A6%B3%E5%AF%9F%E8%A8%98%E9%8C%B2%29', '個人サイト']
   ]]
 ];
+// 地域・記録の種類・異名を付けるのは一般Web検索と論文・公的資料だけ。
+// 生物データベースとSNSは条件付きの検索式を読めないので、名前だけを渡す。
+const DECORATED_GROUPS = ['一般Web検索', '論文・公的資料'];
 function renderExternal() {
-  const raw = currentWebQuery() || '生物';
-  const q = encodeURIComponent(raw);
-  const html = EXT_GROUPS.map(g =>
-    '<div class="linkgroup"><h3>' + esc(g[0]) + '</h3><div class="linklist">' +
-    g[1].map(l => '<a href="' + l[1].replace('{q}', q) + '" target="_blank" rel="noopener noreferrer">' +
-      '<span>' + esc(l[0]) + '</span><small>' + esc(l[2]) + '</small></a>').join('') +
-    '</div></div>').join('') +
-    '<p class="query-preview"><strong>外部検索に使う語：</strong><br>' + esc(raw) + '</p>';
+  const base = baseWebQuery() || '生物';
+  const raw = decorate(base);
+  const qDeco = encodeURIComponent(raw), qBase = encodeURIComponent(base);
+  const typedNow = $('#q').value.trim();
+  const sciName = (state.searched && typedNow === state.q) ? ((state.gbif && state.gbif.key && state.gbif.sci) || sciFromSearch(state.q)) : '';
+  const cond = condLinks();
+  const groups = EXT_GROUPS.concat([['絞り込んで開く（日本・選んだ都道府県）', cond]]);
+  const html = groups.map(g => {
+    const q = DECORATED_GROUPS.indexOf(g[0]) >= 0 ? qDeco : (g[0] === '生物データベース' && sciName) ? encodeURIComponent(sciName) : qBase;
+    if (!g[1].length) return '<div class="linkgroup"><h3>' + esc(g[0]) + '</h3><p class="hint" style="margin:0">和名か学名で検索すると、GBIF・iNaturalistを日本や選んだ都道府県に絞って開くボタンが出ます。</p></div>';
+    return '<div class="linkgroup"><h3>' + esc(g[0]) + '</h3><div class="linklist">' +
+      g[1].map(l => '<a href="' + esc(l[1].replace('{q}', q)) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span>' + esc(l[0]) + '</span><small>' + esc(l[2]) + '</small></a>').join('') +
+      '</div></div>';
+  }).join('') +
+    '<p class="query-preview"><strong>外部検索に使う語：</strong><br>' + esc(raw) +
+    (raw !== base ? '<br><span class="hint">生物データベース・SNSには「' + esc(base) + '」だけを渡します。</span>' : '') + '</p>';
   $('#extLinks').innerHTML = html;
   const mobile = $('#mobileExtLinks');
   if (mobile) mobile.innerHTML = html;
@@ -1210,15 +1567,19 @@ async function resolveExternalQuery(q, rid) {
   if (rid !== state.runId) return;
   state.taxon = taxa[0] || null;
   state.webQuery = buildExternalQuery(q, state.taxon);
+  bld.syns = new Set(bld.pendingSyns || []); bld.pendingSyns = null;
+  renderPreview();
   renderExternal();
+  lookupGbif(sciFromSearch(q));
   executeGoogleCse(state.googleMode);
 }
 
-function currentWebQuery() {
+function baseWebQuery() {
   const typed = $('#q').value.trim();
   if (state.searched && typed === state.q && state.webQuery) return state.webQuery;
   return typed || state.webQuery || state.q;
 }
+function currentWebQuery() { return decorate(baseWebQuery()); }
 function googleQuery(mode) {
   const q = currentWebQuery();
   if (mode === 'go') return 'site:go.jp ' + q;
@@ -1414,6 +1775,7 @@ document.addEventListener('DOMContentLoaded', function () {
   renderSources();
   renderExternal();
   renderAll();
+  initBuilder();
   initGoogleCse();
 
   $('#searchForm').addEventListener('submit', e => { e.preventDefault(); runSearch($('#q').value); });
@@ -1478,6 +1840,7 @@ document.addEventListener('DOMContentLoaded', function () {
     clearTimeout(sugTimer);
     const v = $('#q').value;
     sugTimer = setTimeout(() => suggest(v), 450);
+    renderPreview(); renderExternal();
   });
   $('#suggestChips').addEventListener('click', e => {
     const c = e.target.closest('.chip');
