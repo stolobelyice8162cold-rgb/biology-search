@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生物情報サーチ｜動物・植物・菌類などの論文・分類・観察記録をまとめて検索</title>
+<meta name="description" content="昆虫、鳥類、哺乳類、魚類、植物、菌類などの学術論文、分類・分布、観察写真、百科事典を横断検索し、一般Web・SNSの検索結果へも移動できる無料の検索サイトです。">
+<meta name="theme-color" content="#3f7d3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="生物情報サーチ">
+<meta property="og:title" content="生物情報サーチ">
+<meta property="og:description" content="動物・植物・菌類などの論文、分類、分布、観察写真、百科事典、一般Web・SNSをまとめて検索。">
+<meta property="og:locale" content="ja_JP">
+<style>
+:root{
+  --bg:#f6f7f3; --panel:#ffffff; --panel-2:#f0f2ec; --ink:#1d2418; --muted:#67715e;
+  --line:#dfe3d8; --accent:#3f7d3a; --accent-2:#7aa02b; --accent-ink:#ffffff;
+  --chip:#eef2e6; --warn:#b45309; --err:#b4272a; --shadow:0 1px 2px rgba(29,36,24,.06),0 8px 24px rgba(29,36,24,.06);
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14170f; --panel:#1c2016; --panel-2:#232819; --ink:#e8ece0; --muted:#9aa68c;
+    --line:#333a28; --accent:#8fc26a; --accent-2:#b9d356; --accent-ink:#12160d;
+    --chip:#262c1b; --warn:#e0a55a; --err:#e8807f; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65; font-size:15px; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 72px}
+
+/* ---------- header ---------- */
+header.top{
+  background:linear-gradient(160deg,var(--accent) 0%,#2b5c2a 70%);
+  color:#fff; padding:26px 0 22px; border-bottom:1px solid var(--line);
+}
+@media (prefers-color-scheme: dark){header.top{background:linear-gradient(160deg,#2c4420 0%,#171c10 75%)}}
+header.top .wrap{padding-bottom:0}
+.brand{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.brand h1{font-size:22px;margin:0;letter-spacing:.02em}
+.brand .logo{font-size:24px;line-height:1}
+.tagline{margin:0 0 16px;opacity:.85;font-size:13px}
+.searchbar{display:flex;gap:8px;flex-wrap:wrap}
+.searchbar .field{flex:1 1 320px;display:flex;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.searchbar input[type=search]{
+  flex:1;border:0;padding:13px 14px;font-size:16px;background:transparent;color:#1d2418;min-width:0;
+}
+.searchbar input[type=search]:focus{outline:2px solid var(--accent-2);outline-offset:-2px}
+.btn{
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:.15s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent-2);border-color:transparent;color:var(--accent-ink);font-weight:700;padding:13px 24px;border-radius:var(--r)}
+.btn.primary:hover{filter:brightness(1.07);color:var(--accent-ink)}
+.btn.web-launch{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);color:#fff;font-weight:700;padding:13px 18px;border-radius:var(--r)}
+.btn.web-launch:hover{background:rgba(255,255,255,.24);border-color:#fff;color:#fff;text-decoration:none}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.examples{margin-top:10px;font-size:12.5px;opacity:.9;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.examples button{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;
+  padding:3px 10px;border-radius:999px;cursor:pointer;font-size:12.5px
+}
+.examples button:hover{background:rgba(255,255,255,.3)}
+.mobile-quick{display:none}
+@media (max-width:900px){
+  #btnWebDialog{display:none}
+  .mobile-quick{
+    display:flex;gap:7px;margin-top:10px;padding:1px 1px 5px;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch
+  }
+  .mobile-quick::-webkit-scrollbar{display:none}
+  .mobile-quick button{
+    flex:0 0 auto;min-height:42px;padding:8px 13px;border:1px solid rgba(255,255,255,.42);
+    border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-size:14px;font-weight:700;cursor:pointer
+  }
+  .mobile-quick button:first-child{background:#fff;color:#2b5c2a;border-color:#fff}
+  .mobile-quick button:hover{background:rgba(255,255,255,.27)}
+  .mobile-quick button:first-child:hover{background:#f4f7f0;color:#2b5c2a}
+}
+@media (max-width:640px){
+  header.top{padding:20px 0 17px}
+  .tagline{margin-bottom:13px}
+  .searchbar{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .searchbar .field{flex:none}
+  .searchbar .btn.primary{padding:13px 18px}
+  .mobile-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+  .mobile-quick button{width:100%;min-width:0;padding:8px 4px}
+  .mobile-quick button:last-child{grid-column:1/-1}
+  .examples{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .examples::-webkit-scrollbar{display:none}
+  .examples button{flex:0 0 auto}
+}
+
+/* ---------- suggest ---------- */
+#suggestBox{margin-top:12px;display:none}
+#suggestBox.on{display:block}
+.sug-title{font-size:12px;color:var(--muted);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  background:var(--chip);border:1px solid var(--line);border-radius:999px;
+  padding:5px 12px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip .sci{font-style:italic}
+.chip .jp{color:var(--muted);font-size:12px}
+
+/* ---------- panels ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.controls{margin-top:18px;padding:14px 16px}
+.ctl-row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center}
+.ctl-row + .ctl-row{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.ctl-label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;margin-right:2px}
+.togglelist{display:flex;flex-wrap:wrap;gap:7px}
+.toggle{
+  display:inline-flex;align-items:center;gap:7px;background:var(--panel-2);border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;user-select:none
+}
+.toggle input{accent-color:var(--accent);margin:0}
+.toggle.off{opacity:.55}
+.toggle .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-2)}
+.toggle .cnt{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.toggle .cnt.err{color:var(--err)}
+select,input[type=number],input[type=text].mini{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px
+}
+input[type=number]{width:82px}
+details.adv{margin-top:12px}
+details.adv summary{cursor:pointer;font-size:13px;color:var(--muted)}
+details.adv .advbody{margin-top:10px;font-size:13px;display:grid;gap:10px}
+details.adv label{display:block}
+details.adv input[type=text]{width:100%;max-width:420px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px}
+.hint{color:var(--muted);font-size:12px;margin:4px 0 0}
+
+/* ---------- search history ---------- */
+.history-panel{margin-top:16px;overflow:hidden}
+.history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.history-title{display:flex;align-items:baseline;gap:8px;min-width:0}
+.history-title h2{margin:0;font-size:15px;line-height:1.4}
+.history-title span{color:var(--muted);font-size:12px;white-space:nowrap}
+.history-clear{border:0;background:transparent;color:var(--muted);font-size:13px;padding:5px 7px;cursor:pointer;white-space:nowrap}
+.history-clear:hover{color:var(--err)}
+.history-list{display:flex;flex-wrap:wrap;gap:8px;padding:11px 14px}
+.history-item{display:inline-flex;align-items:stretch;max-width:100%;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);overflow:hidden}
+.history-query{max-width:min(360px,70vw);border:0;background:transparent;padding:7px 5px 7px 12px;cursor:pointer;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.history-query:hover{color:var(--accent)}
+.history-remove{width:34px;border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
+.history-remove:hover{color:var(--err);background:rgba(180,39,42,.08)}
+@media (max-width:640px){
+  .history-head{padding:10px 12px}
+  .history-list{flex-wrap:nowrap;overflow-x:auto;padding:10px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .history-list::-webkit-scrollbar{display:none}
+  .history-item{flex:0 0 auto}
+  .history-query{max-width:230px}
+}
+
+/* ---------- layout ---------- */
+.main{display:grid;grid-template-columns:1fr 300px;gap:20px;margin-top:20px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:1fr}}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tab{
+  background:transparent;border:0;border-bottom:2px solid transparent;padding:9px 13px;
+  cursor:pointer;font-size:14px;color:var(--muted)
+}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.tab .n{font-size:11px;background:var(--chip);border-radius:999px;padding:1px 7px;margin-left:5px;font-variant-numeric:tabular-nums}
+
+.resultbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.resultbar .count{font-size:13px;color:var(--muted)}
+.exports{display:flex;gap:6px;flex-wrap:wrap}
+.exports .btn{padding:5px 11px;font-size:12.5px}
+
+/* ---------- cards ---------- */
+.cards{display:grid;gap:12px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--shadow);position:relative
+}
+.card h3{margin:0 0 6px;font-size:15.5px;line-height:1.5;padding-right:40px}
+.card .meta{font-size:12.5px;color:var(--muted);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.card .abs{font-size:13.5px;color:var(--ink);opacity:.9;margin:6px 0 0;max-height:4.6em;overflow:hidden;position:relative}
+.card .abs.open{max-height:none}
+.card .more{background:none;border:0;color:var(--accent);font-size:12px;cursor:pointer;padding:2px 0}
+.card .links{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+.card .links a{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:3px 10px}
+.card .links a:hover{border-color:var(--accent);text-decoration:none}
+.badge{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;
+  padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted);border:1px solid var(--line)
+}
+.badge.oa{background:#e7f4dc;color:#3c6b1f;border-color:#cbe3b5}
+@media (prefers-color-scheme: dark){.badge.oa{background:#243318;color:#b9d356;border-color:#3a5028}}
+.fav{
+  position:absolute;top:12px;right:12px;background:none;border:0;font-size:20px;line-height:1;
+  cursor:pointer;color:var(--muted);opacity:.55;padding:2px
+}
+.fav:hover{opacity:1}
+.fav.on{color:#e0a800;opacity:1}
+.card.obs{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start}
+.card.obs img{width:104px;height:104px;object-fit:cover;border-radius:10px;background:var(--panel-2)}
+@media (max-width:520px){.card.obs{grid-template-columns:72px 1fr}.card.obs img{width:72px;height:72px}}
+.card .thumbwiki{float:right;margin:0 0 8px 12px;width:88px;border-radius:8px}
+
+.empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:14px}
+.spinner{
+  display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);
+  border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.notice{
+  margin-top:12px;padding:10px 13px;border-radius:10px;background:var(--panel-2);
+  border:1px solid var(--line);font-size:12.5px;color:var(--muted)
+}
+.query-preview{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:var(--panel-2);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+
+/* ---------- Web検索の小窓 ---------- */
+.web-dialog{
+  width:min(1000px,calc(100vw - 32px));height:min(86vh,820px);max-width:none;max-height:none;
+  margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);
+  box-shadow:0 24px 80px rgba(0,0,0,.32);overflow:hidden
+}
+.web-dialog::backdrop{background:rgba(12,18,10,.58);backdrop-filter:blur(3px)}
+.web-dialog[open]{display:flex;flex-direction:column}
+.web-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.web-dialog-head h2{font-size:18px;line-height:1.4;margin:0}
+.web-dialog-head p{font-size:13px;color:var(--muted);margin:3px 0 0}
+.dialog-close{border:1px solid var(--line);background:var(--panel-2);border-radius:9px;padding:6px 11px;cursor:pointer;flex:0 0 auto}
+.dialog-close:hover{border-color:var(--accent);color:var(--accent)}
+.web-dialog-tools{padding:12px 18px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.web-modes,.web-popup-actions{display:flex;gap:7px;flex-wrap:wrap}
+.web-modes .btn,.web-popup-actions .btn{padding:7px 12px;font-size:13px}
+.web-modes .btn.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.web-dialog-query{font-size:12px;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.web-dialog-results{padding:14px 18px 24px;overflow:auto;flex:1;min-height:0}
+.web-dialog-results .hint{font-size:13px;margin-bottom:12px}
+body.dialog-open{overflow:hidden}
+@media (max-width:640px){
+  .web-dialog{width:100vw;height:100dvh;border-radius:0;border:0}
+  .web-dialog-head{padding:13px 14px}
+  .web-dialog-tools{padding:10px 14px}
+  .web-dialog-results{padding:12px 14px 20px}
+  .web-modes .btn,.web-popup-actions .btn{flex:1 1 calc(50% - 7px)}
+}
+
+/* ---------- スマホ用の検索先メニュー ---------- */
+.search-sheet{
+  width:min(680px,100vw);max-width:none;max-height:min(82dvh,760px);margin:auto auto 0;padding:0;
+  border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;background:var(--panel);color:var(--ink);
+  box-shadow:0 -18px 54px rgba(0,0,0,.28);overflow:hidden
+}
+.search-sheet::backdrop{background:rgba(12,18,10,.5);backdrop-filter:blur(2px)}
+.search-sheet[open]{display:flex;flex-direction:column;animation:sheet-in .18s ease-out}
+@keyframes sheet-in{from{transform:translateY(18px);opacity:.7}to{transform:translateY(0);opacity:1}}
+.search-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:15px 16px 13px;border-bottom:1px solid var(--line)}
+.search-sheet-head h2{font-size:18px;line-height:1.4;margin:0}
+.search-sheet-head p{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.search-sheet-body{padding:14px 16px max(22px,env(safe-area-inset-bottom));overflow:auto}
+.search-sheet .linklist a{min-height:44px;padding:9px 11px}
+.mobile-search-fab{display:none}
+@media (max-width:900px){
+  aside .external-panel{display:none}
+  .mobile-search-fab{
+    position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;
+    border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 15px;background:var(--accent);color:var(--accent-ink);
+    box-shadow:0 8px 24px rgba(29,36,24,.28);font-weight:700;cursor:pointer;
+    opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .16s,transform .16s
+  }
+  .mobile-search-fab.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+  .mobile-search-fab:hover{filter:brightness(1.07)}
+  body.dialog-open .mobile-search-fab{opacity:0;transform:translateY(14px);pointer-events:none}
+}
+
+/* ---------- sidebar ---------- */
+aside .panel{padding:14px 16px;margin-bottom:16px}
+aside h2{font-size:13px;margin:0 0 10px;letter-spacing:.05em;color:var(--muted);text-transform:none}
+.linklist{display:grid;gap:6px}
+.linklist a{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2)
+}
+.linklist a:hover{border-color:var(--accent);text-decoration:none}
+.linklist a small{color:var(--muted);font-size:11px;flex:0 0 auto}
+.linkgroup + .linkgroup{margin-top:14px}
+.linkgroup > h3{font-size:11.5px;color:var(--muted);margin:0 0 6px;font-weight:700;letter-spacing:.05em}
+
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer p{margin:4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo">🌿</span><h1>生物情報サーチ</h1></div>
+    <p class="tagline">動物・植物・菌類などの論文・分類・分布・観察写真・百科事典・Web情報をまとめて探します。</p>
+
+    <form class="searchbar" id="searchForm">
+      <div class="field">
+        <input type="search" id="q" placeholder="例：ツマジロクサヨトウ 宮崎 / タンチョウ / ソメイヨシノ / Amanita muscaria" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn primary" type="submit" id="goBtn">検索</button>
+      <button class="btn web-launch" type="button" id="btnWebDialog">Web検索を小窓で表示</button>
+    </form>
+
+    <nav class="mobile-quick" aria-label="よく使う検索先">
+      <button type="button" data-quick-search="google">Google</button>
+      <button type="button" data-quick-search="scholar">Scholar</button>
+      <button type="button" data-quick-search="x">X</button>
+      <button type="button" data-quick-search="instagram">Instagram</button>
+      <button type="button" data-quick-search="more">その他</button>
+    </nav>
+
+    <div class="examples">
+      <span>例：</span>
+      <button type="button" data-ex="ツマジロクサヨトウ 宮崎">ツマジロクサヨトウ 宮崎</button>
+      <button type="button" data-ex="タンチョウ">タンチョウ</button>
+      <button type="button" data-ex="ニホンカワウソ">ニホンカワウソ</button>
+      <button type="button" data-ex="ソメイヨシノ 開花">ソメイヨシノ 開花</button>
+      <button type="button" data-ex="Amanita muscaria">Amanita muscaria</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="panel history-panel" id="historyPanel" aria-labelledby="historyTitle" hidden>
+    <div class="history-head">
+      <div class="history-title">
+        <h2 id="historyTitle">検索履歴</h2>
+        <span id="historyCount"></span>
+      </div>
+      <button class="history-clear" type="button" id="historyClear">すべて削除</button>
+    </div>
+    <div class="history-list" id="historyList" aria-live="polite"></div>
+  </section>
+
+  <div id="suggestBox">
+    <div class="panel controls" style="margin-top:16px">
+      <p class="sug-title">🔎 もしかして（和名・学名の候補。クリックでその語を検索します）</p>
+      <div class="chips" id="suggestChips"></div>
+    </div>
+  </div>
+
+  <section class="panel controls" aria-label="検索設定">
+    <div class="ctl-row">
+      <span class="ctl-label">情報源</span>
+      <div class="togglelist" id="sourceToggles"></div>
+    </div>
+    <div class="ctl-row">
+      <span class="ctl-label">絞り込み</span>
+      <label class="toggle"><input type="checkbox" id="fOA">全文が読めるもののみ</label>
+      <label>発行年 <input type="number" id="fFrom" placeholder="1900" min="1500" max="2100"> 〜 <input type="number" id="fTo" placeholder="2026" min="1500" max="2100"></label>
+      <span class="ctl-label">並べ替え</span>
+      <select id="sortBy">
+        <option value="relevance">関連度順</option>
+        <option value="year">新しい順</option>
+        <option value="yearAsc">古い順</option>
+        <option value="citations">被引用数順</option>
+      </select>
+      <span class="ctl-label">件数/情報源</span>
+      <select id="perSource">
+        <option>10</option><option selected>20</option><option>30</option><option>50</option>
+      </select>
+    </div>
+
+    <details class="adv">
+      <summary>詳細設定（メールアドレス・日本語データベースのプロキシ）</summary>
+      <div class="advbody">
+        <label>連絡用メールアドレス（任意。OpenAlex / Crossref に送ると優先レーンで処理され、混雑時も安定します。入力内容はこの端末にのみ保存され、サイト運営者には送られません）
+          <input type="text" id="mailto" placeholder="you@example.com">
+        </label>
+        <label>
+          <span><input type="checkbox" id="useProxy"> J-STAGE・CiNii Research もプロキシ経由で取得する（実験的）</span>
+          <input type="text" id="proxyUrl" placeholder="https://api.allorigins.win/raw?url=">
+        </label>
+        <p class="hint" id="proxyHint">J-STAGE と CiNii はブラウザから直接呼び出せない（CORS 非対応）ため、中継サービスを挟む必要があります。中継先には検索語が渡ります。オフの場合でも外部検索メニューから直接検索できます。</p>
+      </div>
+    </details>
+  </section>
+
+  <dialog class="web-dialog" id="webDialog" aria-labelledby="webDialogTitle">
+    <div class="web-dialog-head">
+      <div>
+        <h2 id="webDialogTitle">Web検索</h2>
+        <p>Googleの検索結果はこの小窓内に表示します。</p>
+      </div>
+      <button class="dialog-close" type="button" id="webDialogClose" aria-label="Web検索の小窓を閉じる">閉じる</button>
+    </div>
+    <div class="web-dialog-tools">
+      <div class="web-modes" id="webModeButtons" aria-label="Google検索の種類">
+        <button class="btn active" type="button" data-web-mode="web">一般Web</button>
+        <button class="btn" type="button" data-web-mode="go">政府機関 go.jp</button>
+        <button class="btn" type="button" data-web-mode="ac">大学 ac.jp</button>
+        <button class="btn" type="button" data-web-mode="pdf">PDF</button>
+      </div>
+      <p class="web-dialog-query" id="webDialogQuery"></p>
+      <div class="web-popup-actions" id="webPopupButtons">
+        <button class="btn" type="button" data-popup-search="scholar">Google Scholarを別小窓で開く</button>
+        <button class="btn" type="button" data-popup-search="brave">Braveを別小窓で開く</button>
+      </div>
+    </div>
+    <div class="web-dialog-results">
+      <p class="hint" id="googleCseHint">Google Programmable Search Engine の検索エンジンIDを設定すると、ここに検索結果が表示されます。未設定でも外部検索メニューは使えます。</p>
+      <div id="googleCseResults"></div>
+    </div>
+  </dialog>
+
+  <dialog class="search-sheet" id="searchSheet" aria-labelledby="searchSheetTitle">
+    <div class="search-sheet-head">
+      <div>
+        <h2 id="searchSheetTitle">検索先を選ぶ</h2>
+        <p>入力中の検索語を引き継いで、各サイトを開きます。</p>
+      </div>
+      <button class="dialog-close" type="button" id="searchSheetClose" aria-label="検索先メニューを閉じる">閉じる</button>
+    </div>
+    <div class="search-sheet-body">
+      <div id="mobileExtLinks"></div>
+    </div>
+  </dialog>
+
+  <div class="main">
+    <main>
+      <div class="tabs" id="tabs"></div>
+      <div class="resultbar">
+        <span class="count" id="countLine">キーワードを入力して検索してください。</span>
+        <div class="exports">
+          <button class="btn" id="btnShare">リンクをコピー</button>
+          <button class="btn" id="btnCsv">CSV書き出し</button>
+          <button class="btn" id="btnBib">BibTeX書き出し</button>
+          <button class="btn ghost" id="btnFavExport">お気に入りを保存</button>
+          <button class="btn ghost" id="btnFavImport">読み込み</button>
+          <input type="file" id="favFile" accept="application/json" class="sr">
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div id="tail"></div>
+    </main>
+
+    <aside>
+      <div class="panel external-panel">
+        <h2>直接サイトで検索する</h2>
+        <div id="extLinks"></div>
+        <p class="hint">クリックすると、入力中のキーワードで各サイトの検索結果が新しいタブで開きます。</p>
+      </div>
+      <div class="panel">
+        <h2>使い方のコツ</h2>
+        <p class="hint" style="margin:0 0 8px">・和名で引くと、学名の候補が上に出ます。学名で引き直すと海外の論文を見つけやすくなります。</p>
+        <p class="hint" style="margin:0 0 8px">・一般Web・SNSへのリンクは、判明した和名と学名をまとめた検索式に自動で切り替わります。</p>
+        <p class="hint" style="margin:0">・★を付けた項目は「お気に入り」タブにまとまり、CSV・BibTeX で書き出せます。</p>
+      </div>
+    </aside>
+  </div>
+
+  <button class="mobile-search-fab" type="button" id="mobileSearchFab" aria-label="検索先を選ぶ">検索先</button>
+
+  <footer>
+    <p><strong>データ提供</strong>：<a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a> ／ <a href="https://www.crossref.org/" target="_blank" rel="noopener">Crossref</a> ／ <a href="https://europepmc.org/" target="_blank" rel="noopener">Europe PMC</a> ／ <a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF</a> ／ <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a> ／ <a href="https://ja.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>（各サービスの公開APIを利用）。一般Web・SNSは検索リンクまたはGoogle検索要素で表示します。</p>
+    <p>検索履歴・お気に入り・表示設定は、お使いの端末のブラウザ内にのみ保存され、サイト運営者には送られません。検索先の各サービスには検索語や通常のアクセス情報が送られます。</p>
+    <p><a href="about.html">このサイトについて・出典・利用上の注意</a>　｜　運営：<span id="ownerName">（お名前またはサイト名）</span></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ============================================================
+   ★ 公開前に、必要な項目だけ書き換えてください
+   ------------------------------------------------------------
+   siteUrl      : 公開したページのURL（共有リンクの表示に使います）
+   contactEmail : 連絡用メールアドレス。OpenAlex と Crossref に
+                  送ると優先レーンで処理され、混雑時も安定します。
+                  公開サイトでは設定を強く推奨します。
+   proxyUrl     : J-STAGE・CiNii 取得用の中継サーバー（任意）。
+                  proxy-worker.js を Cloudflare に置いた場合、
+                  'https://xxxx.workers.dev/?url=' の形で指定します。
+                  空のままでもサイトは動きます（日本語DBは検索リンクのみ）。
+   googleCx     : Google Programmable Search Engine の検索エンジンID（任意）。
+                  空でも外部検索ボタンを含む他の機能はすべて動きます。
+   ============================================================ */
+const CONFIG = {
+  siteUrl: '',
+  contactEmail: '',
+  proxyUrl: '',
+  googleCx: 'a44df044f8a734316'
+};
+
+/* ============================================================
+   0. ユーティリティ
+   ============================================================ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const num = (n) => (typeof n === 'number' && isFinite(n)) ? n.toLocaleString('ja-JP') : '';
+const stripTags = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const clip = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n) + '…' : s; };
+
+/* localStorage は環境によって使えないことがあるため必ず保護する */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return mem[k] !== undefined ? mem[k] : d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { mem[k] = v; } }
+};
+const mem = {};
+
+/* 検索履歴はこのブラウザ内だけに最新30件を保存する */
+const HISTORY_KEY = 'is:history';
+const HISTORY_LIMIT = 30;
+let searchHistory = store.get(HISTORY_KEY, []);
+if (!Array.isArray(searchHistory)) searchHistory = [];
+searchHistory = searchHistory.map(v => typeof v === 'string' ? { q: v, at: 0 } : v)
+  .filter(v => v && typeof v.q === 'string' && v.q.trim())
+  .slice(0, HISTORY_LIMIT);
+
+function renderHistory() {
+  const panel = $('#historyPanel');
+  if (!panel) return;
+  panel.hidden = searchHistory.length === 0;
+  $('#historyCount').textContent = searchHistory.length ? searchHistory.length + '件・この端末に保存' : '';
+  $('#historyList').innerHTML = searchHistory.map(item =>
+    '<div class="history-item">' +
+      '<button class="history-query" type="button" data-history-search="' + esc(item.q) + '" title="' + esc(item.q) + '">' + esc(item.q) + '</button>' +
+      '<button class="history-remove" type="button" data-history-remove="' + esc(item.q) + '" aria-label="' + esc(item.q) + 'を履歴から削除">×</button>' +
+    '</div>'
+  ).join('');
+}
+function rememberSearch(q) {
+  q = String(q || '').trim();
+  if (!q) return;
+  const lower = q.toLocaleLowerCase();
+  searchHistory = [{ q: q, at: Date.now() }].concat(searchHistory.filter(item => item.q.toLocaleLowerCase() !== lower)).slice(0, HISTORY_LIMIT);
+  store.set(HISTORY_KEY, searchHistory);
+  renderHistory();
+}
+function removeHistory(q) {
+  searchHistory = searchHistory.filter(item => item.q !== q);
+  store.set(HISTORY_KEY, searchHistory);
+  renderHistory();
+}
+
+async function getText(url, opt) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), (opt && opt.timeout) || 25000);
+  try {
+    const res = await fetch(url, { signal: c.signal, headers: (opt && opt.headers) || undefined });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.text();
+  } finally { clearTimeout(t); }
+}
+async function getJSON(url, opt) { return JSON.parse(await getText(url, opt)); }
+
+/* ============================================================
+   1. 状態
+   ============================================================ */
+const state = {
+  q: '', runId: 0, items: [], keys: new Map(), favs: store.get('is:favs', {}),
+  tab: 'all', status: {}, searched: false, taxon: null, webQuery: '',
+  googleReady: false, googleMode: 'web'
+};
+
+const KIND_LABEL = { wiki: '百科事典', taxon: '分類・分布', paper: '論文', obs: '観察記録' };
+const KIND_ORDER = { wiki: 0, taxon: 1, paper: 2, obs: 3 };
+
+const SOURCES = [
+  { key: 'openalex',  label: 'OpenAlex',      note: '論文', on: true,  fn: fetchOpenAlex },
+  { key: 'crossref',  label: 'Crossref',      note: '論文', on: true,  fn: fetchCrossref },
+  { key: 'europepmc', label: 'Europe PMC',    note: '生物・医学', on: true, fn: fetchEuropePMC },
+  { key: 'gbif',      label: 'GBIF',          note: '分類・分布', on: true, fn: fetchGBIF },
+  { key: 'inat',      label: 'iNaturalist',   note: '観察写真', on: true, fn: fetchINat },
+  { key: 'wikipedia', label: 'Wikipedia',     note: '百科', on: true,  fn: fetchWiki },
+  { key: 'jstage',    label: 'J-STAGE',       note: '日本語論文・要プロキシ', on: false, proxy: true, fn: fetchJStage },
+  { key: 'cinii',     label: 'CiNii Research',note: '日本語論文・要プロキシ', on: false, proxy: true, fn: fetchCiNii }
+];
+const srcOn = Object.assign({}, store.get('is:sources', null) || SOURCES.reduce((a, s) => (a[s.key] = s.on, a), {}));
+const srcLabel = SOURCES.reduce((a, s) => (a[s.key] = s.label, a), {});
+/* サイト側で中継サーバーを用意している場合は、日本語DBを最初からオンにする */
+if (CONFIG.proxyUrl && !store.get('is:sources', null)) { srcOn.jstage = true; srcOn.cinii = true; }
+
+/* ============================================================
+   2. 検索オプション
+   ============================================================ */
+function opts() {
+  const from = parseInt($('#fFrom').value, 10);
+  const to = parseInt($('#fTo').value, 10);
+  return {
+    per: parseInt($('#perSource').value, 10) || 20,
+    from: isFinite(from) ? from : null,
+    to: isFinite(to) ? to : null,
+    oa: $('#fOA').checked,
+    sort: $('#sortBy').value,
+    mailto: $('#mailto').value.trim() || CONFIG.contactEmail,
+    proxyOn: $('#useProxy').checked,
+    proxy: ($('#proxyUrl').value.trim() || CONFIG.proxyUrl || 'https://api.allorigins.win/raw?url=')
+  };
+}
+function viaProxy(url, o) { return o.proxyOn ? o.proxy + encodeURIComponent(url) : url; }
+
+/* ============================================================
+   3. 各情報源の取得（共通フォーマットへ正規化）
+   ------------------------------------------------------------
+   共通アイテム: {kind,src,rank,title,sub,authors[],year,venue,abstract,
+                  url,doi,citations,oaUrl,image,imageCredit,meta[],free}
+   ============================================================ */
+
+/* --- OpenAlex ------------------------------------------------ */
+function invertedToText(inv) {
+  if (!inv) return '';
+  const out = [];
+  for (const w in inv) for (const p of inv[w]) out[p] = w;
+  return out.join(' ').replace(/\s+/g, ' ').trim();
+}
+async function fetchOpenAlex(q, o) {
+  const p = new URLSearchParams();
+  p.set('search', q);
+  p.set('per-page', String(Math.min(o.per, 50)));
+  const f = [];
+  if (o.from) f.push('from_publication_date:' + o.from + '-01-01');
+  if (o.to) f.push('to_publication_date:' + o.to + '-12-31');
+  if (o.oa) f.push('is_oa:true');
+  if (f.length) p.set('filter', f.join(','));
+  if (o.sort === 'year') p.set('sort', 'publication_date:desc');
+  else if (o.sort === 'yearAsc') p.set('sort', 'publication_date:asc');
+  else if (o.sort === 'citations') p.set('sort', 'cited_by_count:desc');
+  if (o.mailto) p.set('mailto', o.mailto);
+  const j = await getJSON('https://api.openalex.org/works?' + p.toString());
+  return (j.results || []).map((w, i) => ({
+    kind: 'paper', src: 'openalex', rank: i,
+    title: w.display_name || '(無題)',
+    authors: (w.authorships || []).map(a => a.author && a.author.display_name).filter(Boolean),
+    year: w.publication_year || null,
+    venue: (w.primary_location && w.primary_location.source && w.primary_location.source.display_name) || '',
+    abstract: invertedToText(w.abstract_inverted_index),
+    doi: w.doi ? String(w.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//, '') : '',
+    url: w.doi || (w.primary_location && w.primary_location.landing_page_url) || w.id,
+    oaUrl: (w.open_access && w.open_access.oa_url) || '',
+    citations: w.cited_by_count,
+    concepts: (w.concepts || []).map(c => c.display_name).join(' ')
+  }));
+}
+
+/* --- Crossref ------------------------------------------------ */
+async function fetchCrossref(q, o) {
+  const p = new URLSearchParams();
+  p.set('query.bibliographic', q);
+  p.set('rows', String(Math.min(o.per, 50)));
+  const f = [];
+  if (o.from) f.push('from-pub-date:' + o.from + '-01-01');
+  if (o.to) f.push('until-pub-date:' + o.to + '-12-31');
+  if (f.length) p.set('filter', f.join(','));
+  if (o.sort === 'year') { p.set('sort', 'published'); p.set('order', 'desc'); }
+  else if (o.sort === 'yearAsc') { p.set('sort', 'published'); p.set('order', 'asc'); }
+  else if (o.sort === 'citations') { p.set('sort', 'is-referenced-by-count'); p.set('order', 'desc'); }
+  if (o.mailto) p.set('mailto', o.mailto);
+  const j = await getJSON('https://api.crossref.org/works?' + p.toString());
+  const items = (j.message && j.message.items) || [];
+  return items.map((w, i) => {
+    const d = (w.issued && w.issued['date-parts'] && w.issued['date-parts'][0]) || [];
+    return {
+      kind: 'paper', src: 'crossref', rank: i,
+      title: (w.title && w.title[0]) || '(無題)',
+      authors: (w.author || []).map(a => [a.given, a.family].filter(Boolean).join(' ')).filter(Boolean),
+      year: d[0] || null,
+      venue: (w['container-title'] && w['container-title'][0]) || w.publisher || '',
+      abstract: stripTags(w.abstract || ''),
+      doi: w.DOI || '',
+      url: w.URL || (w.DOI ? 'https://doi.org/' + w.DOI : ''),
+      oaUrl: '',
+      citations: w['is-referenced-by-count'],
+      concepts: (w.subject || []).join(' ')
+    };
+  });
+}
+
+/* --- Europe PMC ---------------------------------------------- */
+async function fetchEuropePMC(q, o) {
+  let query = q;
+  if (o.from || o.to) query += ' AND (FIRST_PDATE:[' + (o.from || 1800) + '-01-01 TO ' + (o.to || 2100) + '-12-31])';
+  if (o.oa) query += ' AND OPEN_ACCESS:Y';
+  const p = new URLSearchParams();
+  p.set('query', query); p.set('format', 'json'); p.set('resultType', 'core');
+  p.set('pageSize', String(Math.min(o.per, 50)));
+  if (o.sort === 'year') p.set('sort', 'P_PDATE_D desc');
+  else if (o.sort === 'yearAsc') p.set('sort', 'P_PDATE_D asc');
+  else if (o.sort === 'citations') p.set('sort', 'CITED desc');
+  const j = await getJSON('https://www.ebi.ac.uk/europepmc/webservices/rest/search?' + p.toString());
+  const rs = (j.resultList && j.resultList.result) || [];
+  return rs.map((w, i) => {
+    let oaUrl = '';
+    const ul = w.fullTextUrlList && w.fullTextUrlList.fullTextUrl;
+    if (ul && ul.length) { const f = ul.find(u => u.availability === 'Open access') || ul[0]; oaUrl = f.url || ''; }
+    return {
+      kind: 'paper', src: 'europepmc', rank: i,
+      title: w.title || '(無題)',
+      authors: w.authorString ? w.authorString.replace(/\.$/, '').split(/,\s*/) : [],
+      year: parseInt(w.pubYear, 10) || null,
+      venue: w.journalTitle || w.bookOrReportDetails || '',
+      abstract: w.abstractText ? stripTags(w.abstractText) : '',
+      doi: w.doi || '',
+      url: w.id && w.source ? 'https://europepmc.org/article/' + w.source + '/' + w.id : (w.doi ? 'https://doi.org/' + w.doi : ''),
+      oaUrl: w.isOpenAccess === 'Y' ? (oaUrl || '') : '',
+      citations: w.citedByCount,
+      concepts: w.keywordList ? (w.keywordList.keyword || []).join(' ') : ''
+    };
+  });
+}
+
+/* --- GBIF（分類・分布） --------------------------------------- */
+const GBIF_BACKBONE = 'd7dddbf4-2cf0-4f39-9b2a-bb099caae36c';
+async function fetchGBIF(q, o) {
+  const p = new URLSearchParams();
+  p.set('q', q);
+  p.set('datasetKey', GBIF_BACKBONE); p.set('status', 'ACCEPTED');
+  p.set('limit', String(Math.min(o.per, 12)));
+  let j = await getJSON('https://api.gbif.org/v1/species/search?' + p.toString());
+  let rs = (j.results || []);
+  if (!rs.length) { /* 和名でもう一度 */
+    p.set('qField', 'VERNACULAR');
+    j = await getJSON('https://api.gbif.org/v1/species/search?' + p.toString());
+    rs = j.results || [];
+  }
+  rs = rs.slice(0, 8);
+  const counts = await Promise.all(rs.map(async r => {
+    try {
+      const c = await getJSON('https://api.gbif.org/v1/occurrence/search?limit=0&taxonKey=' + r.key, { timeout: 15000 });
+      return c.count;
+    } catch (e) { return null; }
+  }));
+  return rs.map((r, i) => {
+    const vn = (r.vernacularNames || []);
+    const ja = vn.find(v => v.language === 'jpn' || v.language === 'ja');
+    const en = vn.find(v => v.language === 'eng' || v.language === 'en');
+    const path = [r.order, r.family, r.genus].filter(Boolean).join(' › ');
+    return {
+      kind: 'taxon', src: 'gbif', rank: i,
+      title: r.scientificName || r.canonicalName || '(不明)',
+      sub: [ja && ja.vernacularName, en && en.vernacularName].filter(Boolean).join(' / '),
+      authors: [], year: null, venue: path,
+      abstract: '', doi: '', citations: null, free: true,
+      url: 'https://www.gbif.org/species/' + r.key,
+      meta: [r.rank ? 'ランク: ' + r.rank : '', counts[i] != null ? '記録 ' + num(counts[i]) + '件' : ''].filter(Boolean),
+      extraLinks: [
+        { label: '分布記録を見る', url: 'https://www.gbif.org/occurrence/search?taxon_key=' + r.key },
+        { label: 'iNaturalistで写真', url: 'https://www.inaturalist.org/search?q=' + encodeURIComponent(r.canonicalName || r.scientificName || q) }
+      ],
+      concepts: path
+    };
+  });
+}
+
+/* --- iNaturalist（観察写真） ---------------------------------- */
+const taxaCache = new Map();
+async function inatTaxa(q) {
+  if (taxaCache.has(q)) return taxaCache.get(q);
+  const u = 'https://api.inaturalist.org/v1/taxa/autocomplete?per_page=8&locale=ja&q=' + encodeURIComponent(q);
+  const j = await getJSON(u, { timeout: 15000 });
+  const r = j.results || [];
+  taxaCache.set(q, r);
+  return r;
+}
+async function fetchINat(q, o) {
+  let taxon = null;
+  try { const t = await inatTaxa(q); taxon = t[0] || null; } catch (e) { /* 続行 */ }
+  const p = new URLSearchParams();
+  p.set('photos', 'true'); p.set('per_page', String(Math.min(o.per, 24)));
+  p.set('locale', 'ja'); p.set('quality_grade', 'research');
+  p.set('order_by', o.sort === 'year' ? 'observed_on' : 'votes');
+  if (taxon) p.set('taxon_id', String(taxon.id));
+  else p.set('q', q);
+  if (o.from) p.set('d1', o.from + '-01-01');
+  if (o.to) p.set('d2', o.to + '-12-31');
+  const j = await getJSON('https://api.inaturalist.org/v1/observations?' + p.toString());
+  return (j.results || []).map((r, i) => {
+    const ph = (r.photos && r.photos[0]) || null;
+    const t = r.taxon || {};
+    return {
+      kind: 'obs', src: 'inat', rank: i,
+      title: t.preferred_common_name || t.name || '(種名不明)',
+      sub: t.name && t.preferred_common_name ? t.name : '',
+      authors: [], year: r.observed_on_details ? r.observed_on_details.year : null,
+      venue: r.place_guess || '', abstract: '', doi: '', citations: null, free: true,
+      url: r.uri || ('https://www.inaturalist.org/observations/' + r.id),
+      image: ph ? String(ph.url).replace('square', 'medium') : '',
+      imageCredit: ph ? (ph.attribution || '') : '',
+      meta: [r.observed_on_string || '', r.user ? '観察者: ' + (r.user.name || r.user.login) : ''].filter(Boolean),
+      concepts: t.name || ''
+    };
+  });
+}
+
+/* --- Wikipedia（日本語＋英語） -------------------------------- */
+async function wikiSearch(lang, q, n) {
+  const p = new URLSearchParams({
+    action: 'query', format: 'json', origin: '*', generator: 'search',
+    gsrsearch: q, gsrlimit: String(n), prop: 'extracts|pageimages',
+    exintro: '1', explaintext: '1', exlimit: String(n), piprop: 'thumbnail', pithumbsize: '200'
+  });
+  const j = await getJSON('https://' + lang + '.wikipedia.org/w/api.php?' + p.toString(), { timeout: 15000 });
+  const pages = (j.query && j.query.pages) || {};
+  return Object.keys(pages).map(k => pages[k]).sort((a, b) => (a.index || 0) - (b.index || 0)).map((pg, i) => ({
+    kind: 'wiki', src: 'wikipedia', rank: (lang === 'ja' ? 0 : 100) + i,
+    title: pg.title, sub: lang === 'ja' ? '日本語版' : '英語版',
+    authors: [], year: null, venue: 'Wikipedia (' + lang + ')',
+    abstract: pg.extract || '', doi: '', citations: null, free: true,
+    url: 'https://' + lang + '.wikipedia.org/wiki/' + encodeURIComponent(pg.title.replace(/ /g, '_')),
+    image: (pg.thumbnail && pg.thumbnail.source) || '',
+    concepts: pg.extract || ''
+  }));
+}
+async function fetchWiki(q, o) {
+  const rs = await Promise.allSettled([wikiSearch('ja', q, 5), wikiSearch('en', q, 3)]);
+  const out = [];
+  rs.forEach(r => { if (r.status === 'fulfilled') out.push.apply(out, r.value); });
+  if (!out.length && rs.every(r => r.status === 'rejected')) throw new Error('取得できませんでした');
+  return out;
+}
+
+/* --- J-STAGE（プロキシ経由） ---------------------------------- */
+function xTxt(el, tag) {
+  if (!el) return '';
+  const n = el.getElementsByTagName(tag);
+  for (let i = 0; i < n.length; i++) {
+    const t = (n[i].textContent || '').trim();
+    if (t) return t;
+  }
+  return '';
+}
+async function fetchJStage(q, o) {
+  if (!o.proxyOn) throw new Error('詳細設定でプロキシを有効にしてください');
+  const p = new URLSearchParams({ service: '3', text: q, start: '1', count: String(Math.min(o.per, 50)) });
+  if (o.from) p.set('pubyearfrom', String(o.from));
+  if (o.to) p.set('pubyearto', String(o.to));
+  const xml = await getText(viaProxy('https://api.jstage.jst.go.jp/searchapi/do?' + p.toString(), o), { timeout: 30000 });
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  const entries = doc.getElementsByTagName('entry');
+  const out = [];
+  for (let i = 0; i < entries.length; i++) {
+    const e = entries[i];
+    const title = xTxt(e.getElementsByTagName('article_title')[0], 'ja') ||
+                  xTxt(e.getElementsByTagName('article_title')[0], 'en') || xTxt(e, 'title');
+    if (!title) continue;
+    const linkEl = e.getElementsByTagName('article_link')[0];
+    let url = xTxt(linkEl, 'ja') || xTxt(linkEl, 'en');
+    if (!url) { const l = e.getElementsByTagName('link')[0]; url = l ? l.getAttribute('href') : ''; }
+    const jn = e.getElementsByTagName('material_title')[0];
+    const auEls = e.getElementsByTagName('author');
+    const authors = [];
+    for (let k = 0; k < auEls.length && k < 12; k++) {
+      const nm = xTxt(auEls[k], 'ja') || xTxt(auEls[k], 'en') || (auEls[k].textContent || '').trim();
+      if (nm) authors.push(nm.replace(/\s+/g, ' '));
+    }
+    out.push({
+      kind: 'paper', src: 'jstage', rank: i, title: title,
+      authors: authors, year: parseInt(xTxt(e, 'pubyear'), 10) || null,
+      venue: (xTxt(jn, 'ja') || xTxt(jn, 'en') || 'J-STAGE'),
+      abstract: '', doi: (xTxt(e, 'prism:doi') || xTxt(e, 'doi') || ''),
+      url: url, oaUrl: '', citations: null, free: true, concepts: title
+    });
+  }
+  if (!out.length) throw new Error('該当なし、または取得に失敗しました');
+  return out;
+}
+
+/* --- CiNii Research（プロキシ経由） ---------------------------- */
+function ciniiVal(v) {
+  if (v == null) return '';
+  if (Array.isArray(v)) return v.map(ciniiVal).filter(Boolean).join(', ');
+  if (typeof v === 'object') return v['@value'] || v['@id'] || v.name || '';
+  return String(v);
+}
+async function fetchCiNii(q, o) {
+  if (!o.proxyOn) throw new Error('詳細設定でプロキシを有効にしてください');
+  const p = new URLSearchParams({ q: q, format: 'json', count: String(Math.min(o.per, 50)), lang: 'ja' });
+  if (o.from) p.set('from', String(o.from));
+  if (o.to) p.set('until', String(o.to));
+  const j = await getJSON(viaProxy('https://cir.nii.ac.jp/opensearch/all?' + p.toString(), o), { timeout: 30000 });
+  const g = (j['@graph'] && j['@graph'][0]) || {};
+  const items = g.items || [];
+  return items.map((it, i) => {
+    const date = ciniiVal(it['prism:publicationDate'] || it['dc:date'] || '');
+    return {
+      kind: 'paper', src: 'cinii', rank: i,
+      title: ciniiVal(it.title || it['dc:title']) || '(無題)',
+      authors: (Array.isArray(it['dc:creator']) ? it['dc:creator'] : [it['dc:creator']]).map(ciniiVal).filter(Boolean),
+      year: parseInt(String(date).slice(0, 4), 10) || null,
+      venue: ciniiVal(it['prism:publicationName'] || it['dc:publisher'] || 'CiNii Research'),
+      abstract: ciniiVal(it.description || it['dc:description'] || ''),
+      doi: ciniiVal(it['prism:doi'] || ''), url: it['@id'] || '',
+      oaUrl: '', citations: null, free: false, concepts: ciniiVal(it.title || '')
+    };
+  });
+}
+
+/* ============================================================
+   4. 実行と統合
+   ============================================================ */
+function keyOf(it) {
+  if (it.doi) return 'doi:' + it.doi.toLowerCase();
+  if (it.kind === 'paper') return 'ti:' + String(it.title).toLowerCase().replace(/[^a-z0-9ぁ-んァ-ヶ一-龠]/g, '').slice(0, 80);
+  return it.kind + ':' + it.url;
+}
+function addItems(list) {
+  for (const it of list) {
+    const k = keyOf(it);
+    const prev = state.keys.get(k);
+    if (prev) {
+      prev.also = prev.also || [];
+      if (prev.src !== it.src && prev.also.indexOf(it.src) < 0) prev.also.push(it.src);
+      if (!prev.abstract && it.abstract) prev.abstract = it.abstract;
+      if (!prev.oaUrl && it.oaUrl) prev.oaUrl = it.oaUrl;
+      if (!prev.doi && it.doi) prev.doi = it.doi;
+      if (!prev.year && it.year) prev.year = it.year;
+      if (!prev.venue && it.venue) prev.venue = it.venue;
+      if ((it.citations || 0) > (prev.citations || 0)) prev.citations = it.citations;
+      if (!prev.authors.length && it.authors.length) prev.authors = it.authors;
+      prev.concepts = (prev.concepts || '') + ' ' + (it.concepts || '');
+    } else {
+      it.id = k;
+      state.keys.set(k, it);
+      state.items.push(it);
+    }
+  }
+}
+
+async function runSearch(q) {
+  q = (q || '').trim();
+  if (!q) { $('#q').focus(); return; }
+  rememberSearch(q);
+  const o = opts();
+  state.q = q; state.items = []; state.keys = new Map();
+  state.searched = true;
+  state.taxon = null;
+  state.webQuery = q;
+  const rid = ++state.runId;
+  $('#q').value = q;
+  try { location.hash = 'q=' + encodeURIComponent(q); } catch (e) {}
+  saveSettings();
+  renderExternal();
+  state.status = {};
+  SOURCES.forEach(s => { state.status[s.key] = srcOn[s.key] ? { st: 'loading' } : { st: 'off' }; });
+  renderSources(); renderAll();
+  suggest(q);
+  resolveExternalQuery(q, rid);
+
+  const jobs = SOURCES.filter(s => srcOn[s.key]).map(async s => {
+    try {
+      const r = await s.fn(q, o);
+      if (rid !== state.runId) return;
+      addItems(r || []);
+      state.status[s.key] = { st: 'ok', n: (r || []).length };
+    } catch (e) {
+      if (rid !== state.runId) return;
+      state.status[s.key] = { st: 'err', msg: (e && e.message) || 'エラー' };
+    }
+    if (rid === state.runId) { renderSources(); renderAll(); }
+  });
+  await Promise.allSettled(jobs);
+  if (rid === state.runId) { renderSources(); renderAll(); }
+}
+
+/* --- 和名・学名サジェスト -------------------------------------- */
+let sugTimer = null;
+async function suggest(q) {
+  q = (q || '').trim();
+  const box = $('#suggestBox'), wrap = $('#suggestChips');
+  if (q.length < 2) { box.classList.remove('on'); return; }
+  const chips = [];
+  const seen = new Set([q.toLowerCase()]);
+  try {
+    const taxa = await inatTaxa(q);
+    taxa.slice(0, 6).forEach(t => {
+      const sci = t.name, jp = t.preferred_common_name || '';
+      if (!sci || seen.has(sci.toLowerCase())) return;
+      seen.add(sci.toLowerCase());
+      chips.push({ q: sci, sci: sci, jp: jp, rank: t.rank || '' });
+      if (jp && !seen.has(jp.toLowerCase())) { seen.add(jp.toLowerCase()); }
+    });
+  } catch (e) { /* 無視 */ }
+  if (!chips.length) { box.classList.remove('on'); return; }
+  wrap.innerHTML = chips.map(c =>
+    '<button class="chip" data-q="' + esc(c.q) + '"><span class="sci">' + esc(c.sci) + '</span>' +
+    (c.jp ? '<span class="jp">' + esc(c.jp) + '</span>' : '') +
+    (c.rank ? '<span class="jp">' + esc(c.rank) + '</span>' : '') + '</button>').join('');
+  box.classList.add('on');
+}
+
+/* ============================================================
+   5. 絞り込み・並べ替え
+   ============================================================ */
+function passFilters(it, o) {
+  if (o.from && it.year && it.year < o.from) return false;
+  if (o.to && it.year && it.year > o.to) return false;
+  if (o.oa && it.kind === 'paper' && !it.oaUrl && !it.free) return false;
+  return true;
+}
+function currentList() {
+  const o = opts();
+  let list = state.items.filter(it => passFilters(it, o));
+  const s = o.sort;
+  list.sort((a, b) => {
+    if (s === 'year' || s === 'yearAsc') {
+      const av = a.year || (s === 'year' ? -1 : 9999), bv = b.year || (s === 'year' ? -1 : 9999);
+      if (av !== bv) return s === 'year' ? bv - av : av - bv;
+    } else if (s === 'citations') {
+      const av = a.citations || 0, bv = b.citations || 0;
+      if (av !== bv) return bv - av;
+    }
+    const ko = (KIND_ORDER[a.kind] || 9) - (KIND_ORDER[b.kind] || 9);
+    if (s === 'relevance' && ko !== 0) return ko;
+    return (a.rank || 0) - (b.rank || 0);
+  });
+  return list;
+}
+function tabList(list, tab) {
+  if (tab === 'papers') return list.filter(i => i.kind === 'paper');
+  if (tab === 'life') return list.filter(i => i.kind === 'taxon' || i.kind === 'obs');
+  if (tab === 'wiki') return list.filter(i => i.kind === 'wiki');
+  if (tab === 'fav') return Object.keys(state.favs).map(k => state.favs[k]);
+  return list;
+}
+
+/* ============================================================
+   6. 描画
+   ============================================================ */
+function renderSources() {
+  const html = SOURCES.map(s => {
+    const st = state.status[s.key] || {};
+    let cnt = '';
+    if (srcOn[s.key]) {
+      if (st.st === 'loading') cnt = '<span class="cnt"><span class="spinner"></span></span>';
+      else if (st.st === 'ok') cnt = '<span class="cnt">' + st.n + '件</span>';
+      else if (st.st === 'err') cnt = '<span class="cnt err" title="' + esc(st.msg) + '">失敗</span>';
+    }
+    return '<label class="toggle' + (srcOn[s.key] ? '' : ' off') + '">' +
+      '<input type="checkbox" data-src="' + s.key + '"' + (srcOn[s.key] ? ' checked' : '') + '>' +
+      esc(s.label) + '<span class="cnt">' + esc(s.note) + '</span>' + cnt + '</label>';
+  }).join('');
+  $('#sourceToggles').innerHTML = html;
+}
+
+function renderTabs(list) {
+  const defs = [
+    ['all', 'すべて', list.length],
+    ['papers', '論文', list.filter(i => i.kind === 'paper').length],
+    ['life', '分類・観察', list.filter(i => i.kind === 'taxon' || i.kind === 'obs').length],
+    ['wiki', '百科事典', list.filter(i => i.kind === 'wiki').length],
+    ['fav', '★お気に入り', Object.keys(state.favs).length]
+  ];
+  $('#tabs').innerHTML = defs.map(d =>
+    '<button class="tab' + (state.tab === d[0] ? ' active' : '') + '" data-tab="' + d[0] + '">' +
+    d[1] + '<span class="n">' + d[2] + '</span></button>').join('');
+}
+
+function srcBadge(it) {
+  const names = [srcLabel[it.src]].concat((it.also || []).map(s => srcLabel[s]));
+  return '<span class="badge">' + esc(names.join(' + ')) + '</span>';
+}
+
+function cardHTML(it) {
+  const fav = !!state.favs[it.id];
+  const favBtn = '<button class="fav' + (fav ? ' on' : '') + '" data-fav="' + esc(it.id) + '" title="お気に入り">' + (fav ? '★' : '☆') + '</button>';
+  const links = [];
+  if (it.url) links.push({ label: it.kind === 'paper' ? '本文ページ' : '詳細ページ', url: it.url });
+  if (it.oaUrl && it.oaUrl !== it.url) links.push({ label: '全文（無料）', url: it.oaUrl });
+  if (it.doi) links.push({ label: 'DOI', url: 'https://doi.org/' + it.doi });
+  if (it.kind === 'paper') links.push({ label: 'Google Scholarで探す', url: 'https://scholar.google.com/scholar?q=' + encodeURIComponent(it.title) });
+  (it.extraLinks || []).forEach(l => links.push(l));
+  const linksHTML = links.length ? '<div class="links">' + links.map(l =>
+    '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + '</a>').join('') + '</div>' : '';
+
+  if (it.kind === 'obs') {
+    return '<article class="card obs" data-id="' + esc(it.id) + '">' + favBtn +
+      (it.image ? '<img src="' + esc(it.image) + '" alt="" loading="lazy">' : '<div></div>') +
+      '<div><h3><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>' +
+      (it.sub ? ' <em style="font-weight:400;color:var(--muted);font-size:13px">' + esc(it.sub) + '</em>' : '') + '</h3>' +
+      '<div class="meta">' + srcBadge(it) + (it.venue ? '<span>📍' + esc(it.venue) + '</span>' : '') +
+      (it.meta || []).map(m => '<span>' + esc(m) + '</span>').join('') + '</div>' +
+      (it.imageCredit ? '<div class="meta"><span style="font-size:11px">' + esc(clip(it.imageCredit, 90)) + '</span></div>' : '') +
+      linksHTML + '</div></article>';
+  }
+
+  const metaBits = [];
+  metaBits.push(srcBadge(it));
+  if (it.oaUrl) metaBits.push('<span class="badge oa">全文あり</span>');
+  if (it.sub) metaBits.push('<span>' + esc(it.sub) + '</span>');
+  if (it.authors && it.authors.length) metaBits.push('<span>' + esc(clip(it.authors.slice(0, 4).join(', '), 90)) + (it.authors.length > 4 ? ' ほか' : '') + '</span>');
+  if (it.venue) metaBits.push('<span>' + esc(clip(it.venue, 70)) + '</span>');
+  if (it.year) metaBits.push('<span>' + it.year + '年</span>');
+  if (it.citations != null) metaBits.push('<span>被引用 ' + num(it.citations) + '</span>');
+  (it.meta || []).forEach(m => metaBits.push('<span>' + esc(m) + '</span>'));
+
+  const abs = it.abstract ? '<p class="abs">' + esc(clip(it.abstract, 1400)) + '</p>' +
+    (it.abstract.length > 220 ? '<button class="more">続きを読む</button>' : '') : '';
+
+  return '<article class="card" data-id="' + esc(it.id) + '">' + favBtn +
+    (it.image ? '<img class="thumbwiki" src="' + esc(it.image) + '" alt="" loading="lazy">' : '') +
+    '<h3><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a></h3>' +
+    '<div class="meta">' + metaBits.join('') + '</div>' + abs + linksHTML + '</article>';
+}
+
+function renderAll() {
+  const list = currentList();
+  renderTabs(list);
+  const shown = tabList(list, state.tab);
+  const loading = SOURCES.some(s => srcOn[s.key] && (state.status[s.key] || {}).st === 'loading');
+
+  if (!state.searched) $('#countLine').textContent = 'キーワードを入力して検索してください。';
+  else $('#countLine').innerHTML = (loading ? '<span class="spinner"></span>検索中… ' : '') +
+    '「' + esc(state.q) + '」の結果 <strong>' + shown.length + '</strong> 件';
+
+  $('#cards').innerHTML = shown.map(cardHTML).join('');
+
+  const tail = [];
+  if (state.searched && !shown.length && !loading) {
+    tail.push('<div class="empty">該当する結果がありません。<br>別のキーワード、または学名（例：<em>Grus japonensis</em>）でお試しください。</div>');
+  }
+  const errs = SOURCES.filter(s => srcOn[s.key] && (state.status[s.key] || {}).st === 'err');
+  if (errs.length) {
+    tail.push('<div class="notice">取得できなかった情報源：' +
+      errs.map(s => esc(s.label) + '（' + esc(state.status[s.key].msg) + '）').join(' / ') +
+      '<br>ネットワーク環境や提供側の混雑が原因のことがあります。外部検索メニューからは直接開けます。</div>');
+  }
+  $('#tail').innerHTML = tail.join('');
+}
+
+/* --- 外部サイトへの検索リンク --------------------------------- */
+const EXT_GROUPS = [
+  ['一般Web検索', [
+    ['Googleで検索', 'https://www.google.com/search?q={q}', 'ウェブ全体'],
+    ['Braveで検索', 'https://search.brave.com/search?q={q}', 'ウェブ全体'],
+    ['DuckDuckGoで検索', 'https://duckduckgo.com/?q={q}', 'ウェブ全体']
+  ]],
+  ['論文・公的資料', [
+    ['Google Scholarで検索', 'https://scholar.google.com/scholar?hl=ja&q={q}', '学術全般'],
+    ['政府機関 site:go.jp', 'https://www.google.com/search?q=site%3Ago.jp+{q}', '公的情報'],
+    ['大学 site:ac.jp', 'https://www.google.com/search?q=site%3Aac.jp+{q}', '大学・研究機関'],
+    ['PDFを検索', 'https://www.google.com/search?q=filetype%3Apdf+{q}', '報告書・論文'],
+    ['J-STAGE', 'https://www.jstage.jst.go.jp/result/global/-char/ja?globalSearchKey={q}', '日本語論文'],
+    ['CiNii Research', 'https://cir.nii.ac.jp/all?q={q}', '日本語論文'],
+    ['国立国会図書館サーチ', 'https://ndlsearch.ndl.go.jp/search?cs=bib&keyword={q}', '図書・雑誌']
+  ]],
+  ['生物データベース', [
+    ['GBIF', 'https://www.gbif.org/species/search?q={q}', '分類・分布'],
+    ['iNaturalist', 'https://www.inaturalist.org/search?q={q}', '観察・写真'],
+    ['BHL（古典文献）', 'https://www.biodiversitylibrary.org/search?searchTerm={q}', '原記載など']
+  ]],
+  ['SNS・動画・個人記録', [
+    ['Xで検索', 'https://x.com/search?q={q}&src=typed_query&f=live', '投稿（最新順）'],
+    ['Instagram内を検索', 'https://www.instagram.com/explore/search/keyword/?q={q}', '投稿・アカウント'],
+    ['InstagramをGoogle検索', 'https://www.google.com/search?q=site%3Ainstagram.com+{q}', '公開ページ'],
+    ['note', 'https://note.com/search?q={q}', '個人記事'],
+    ['YouTube', 'https://www.youtube.com/results?search_query={q}', '動画'],
+    ['ブログ・観察記録', 'https://www.google.com/search?q={q}+%28%E3%83%96%E3%83%AD%E3%82%B0+OR+%E8%A6%B3%E5%AF%9F%E8%A8%98%E9%8C%B2%29', '個人サイト']
+  ]]
+];
+function renderExternal() {
+  const raw = currentWebQuery() || '生物';
+  const q = encodeURIComponent(raw);
+  const html = EXT_GROUPS.map(g =>
+    '<div class="linkgroup"><h3>' + esc(g[0]) + '</h3><div class="linklist">' +
+    g[1].map(l => '<a href="' + l[1].replace('{q}', q) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span>' + esc(l[0]) + '</span><small>' + esc(l[2]) + '</small></a>').join('') +
+    '</div></div>').join('') +
+    '<p class="query-preview"><strong>外部検索に使う語：</strong><br>' + esc(raw) + '</p>';
+  $('#extLinks').innerHTML = html;
+  const mobile = $('#mobileExtLinks');
+  if (mobile) mobile.innerHTML = html;
+}
+
+function quoteTerm(s) { return '"' + String(s || '').replace(/"/g, '') + '"'; }
+function buildExternalQuery(original, taxon) {
+  if (!taxon) return original;
+  const common = taxon.preferred_common_name || '';
+  const scientific = taxon.name || '';
+  const terms = [];
+  [common, scientific].forEach(v => {
+    if (v && !terms.some(x => x.toLowerCase() === v.toLowerCase())) terms.push(v);
+  });
+  if (!terms.length) return original;
+  const candidates = [common, scientific, taxon.matched_term]
+    .filter(Boolean).sort((a, b) => b.length - a.length);
+  const prefix = candidates.find(v => original.toLowerCase().indexOf(String(v).toLowerCase()) === 0);
+  if (!prefix) return original;
+  const rest = prefix ? original.slice(String(prefix).length).trim() : '';
+  return '(' + terms.map(quoteTerm).join(' OR ') + ')' + (rest ? ' ' + rest : '');
+}
+async function resolveExternalQuery(q, rid) {
+  let taxa = [];
+  try { taxa = await inatTaxa(q); } catch (e) { /* 元の語を使用 */ }
+  if (!taxa.length) {
+    const first = q.split(/[\s　]+/)[0];
+    if (first && first !== q) {
+      try { taxa = await inatTaxa(first); } catch (e) { /* 元の語を使用 */ }
+    }
+  }
+  if (rid !== state.runId) return;
+  state.taxon = taxa[0] || null;
+  state.webQuery = buildExternalQuery(q, state.taxon);
+  renderExternal();
+  executeGoogleCse(state.googleMode);
+}
+
+function currentWebQuery() {
+  const typed = $('#q').value.trim();
+  if (state.searched && typed === state.q && state.webQuery) return state.webQuery;
+  return typed || state.webQuery || state.q;
+}
+function googleQuery(mode) {
+  const q = currentWebQuery();
+  if (mode === 'go') return 'site:go.jp ' + q;
+  if (mode === 'ac') return 'site:ac.jp ' + q;
+  if (mode === 'pdf') return 'filetype:pdf ' + q;
+  return q;
+}
+function renderWebDialogState() {
+  const query = googleQuery(state.googleMode);
+  $('#webDialogQuery').textContent = query ? '検索式：' + query : '';
+  $$('#webModeButtons [data-web-mode]').forEach(b => {
+    b.classList.toggle('active', b.dataset.webMode === state.googleMode);
+  });
+}
+function executeGoogleCse(mode) {
+  if (mode) state.googleMode = mode;
+  renderWebDialogState();
+  const dialog = $('#webDialog');
+  if (!dialog.open || !state.googleReady || !window.google || !google.search) return;
+  const el = google.search.cse.element.getElement('biologyWeb');
+  const query = googleQuery(state.googleMode);
+  if (el && query) el.execute(query);
+}
+function openWebDialog(mode) {
+  const dialog = $('#webDialog');
+  if (!currentWebQuery()) { $('#q').focus(); return; }
+  rememberSearch($('#q').value.trim() || state.q);
+  state.googleMode = mode || state.googleMode || 'web';
+  if (!dialog.open) {
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+  document.body.classList.add('dialog-open');
+  executeGoogleCse(state.googleMode);
+}
+function closeWebDialog() {
+  const dialog = $('#webDialog');
+  if (dialog.open && typeof dialog.close === 'function') dialog.close();
+  else dialog.removeAttribute('open');
+  document.body.classList.remove('dialog-open');
+}
+function openSearchSheet() {
+  const dialog = $('#searchSheet');
+  if (!currentWebQuery()) { $('#q').focus(); return; }
+  renderExternal();
+  if (!dialog.open) {
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+  document.body.classList.add('dialog-open');
+}
+function closeSearchSheet() {
+  const dialog = $('#searchSheet');
+  if (dialog.open && typeof dialog.close === 'function') dialog.close();
+  else dialog.removeAttribute('open');
+  document.body.classList.remove('dialog-open');
+}
+function openQuickSearch(service) {
+  const query = currentWebQuery();
+  if (!query) { $('#q').focus(); return; }
+  rememberSearch($('#q').value.trim() || state.q || query);
+  if (service === 'google') { openWebDialog('web'); return; }
+  if (service === 'scholar') { openExternalPopup('scholar'); return; }
+  if (service === 'more') { openSearchSheet(); return; }
+  const q = encodeURIComponent(query);
+  const url = service === 'x'
+    ? 'https://x.com/search?q=' + q + '&src=typed_query&f=live'
+    : 'https://www.instagram.com/explore/search/keyword/?q=' + q;
+  const popup = window.open(url, '_blank', 'noopener,noreferrer');
+  if (popup) popup.opener = null;
+}
+function openExternalPopup(service) {
+  const q = encodeURIComponent(currentWebQuery());
+  if (!q) { $('#q').focus(); return; }
+  rememberSearch($('#q').value.trim() || state.q);
+  const url = service === 'scholar'
+    ? 'https://scholar.google.com/scholar?hl=ja&q=' + q
+    : 'https://search.brave.com/search?q=' + q;
+  const mobile = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+  const target = mobile ? '_blank' : 'biology_' + service;
+  const features = mobile ? '' : 'popup=yes,width=1100,height=780,resizable=yes,scrollbars=yes';
+  const popup = window.open(url, target, features);
+  if (popup) { popup.opener = null; popup.focus(); }
+}
+function initGoogleCse() {
+  const hint = $('#googleCseHint');
+  if (!CONFIG.googleCx) return;
+  hint.textContent = '検索結果はGoogleから取得します。CSV・BibTeXには含まれません。';
+  window.__gcse = {
+    parsetags: 'explicit',
+    initializationCallback: function () {
+      google.search.cse.element.render({
+        div: 'googleCseResults', tag: 'searchresults-only', gname: 'biologyWeb',
+        attributes: { linkTarget: '_blank', mobileLayout: 'enabled' }
+      });
+      state.googleReady = true;
+      executeGoogleCse(state.googleMode);
+    }
+  };
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://cse.google.com/cse.js?cx=' + encodeURIComponent(CONFIG.googleCx);
+  script.onerror = function () { hint.textContent = 'Google検索要素を読み込めませんでした。外部検索メニューのGoogle検索をご利用ください。'; };
+  document.head.appendChild(script);
+}
+
+/* ============================================================
+   7. お気に入り・書き出し
+   ============================================================ */
+function toggleFav(id) {
+  const it = state.keys.get(id) || state.favs[id];
+  if (!it) return;
+  if (state.favs[id]) delete state.favs[id]; else state.favs[id] = it;
+  store.set('is:favs', state.favs);
+  renderAll();
+}
+function download(name, text, mime) {
+  const blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function exportRows() {
+  const list = tabList(currentList(), state.tab);
+  return list.length ? list : tabList(currentList(), 'all');
+}
+function toCSV() {
+  const rows = exportRows();
+  if (!rows.length) { alert('書き出す結果がありません。'); return; }
+  const head = ['種別', 'タイトル', '和名/補足', '著者', '年', '掲載誌・出典', 'DOI', 'URL', '被引用数', '情報源', '概要'];
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"';
+  const body = rows.map(it => [
+    KIND_LABEL[it.kind] || it.kind, it.title, it.sub || '', (it.authors || []).join('; '),
+    it.year || '', it.venue || '', it.doi || '', it.url || '',
+    it.citations == null ? '' : it.citations,
+    [srcLabel[it.src]].concat((it.also || []).map(s => srcLabel[s])).join('+'),
+    clip(it.abstract || '', 800)
+  ].map(q).join(',')).join('\r\n');
+  download('biology-search_' + (state.q || 'result') + '.csv', '﻿' + head.map(q).join(',') + '\r\n' + body, 'text/csv');
+}
+function bibKey(it, i) {
+  const a = (it.authors && it.authors[0] || 'anon').split(/[\s,]+/).pop().replace(/[^A-Za-z]/g, '') || 'ref';
+  return (a + (it.year || '') + (i + 1)).toLowerCase();
+}
+function toBib() {
+  const rows = exportRows().filter(it => it.kind === 'paper');
+  if (!rows.length) { alert('書き出せる論文がありません（「論文」タブでお試しください）。'); return; }
+  const bib = rows.map((it, i) => {
+    const f = [];
+    f.push('  title = {' + (it.title || '') + '}');
+    if (it.authors && it.authors.length) f.push('  author = {' + it.authors.join(' and ') + '}');
+    if (it.venue) f.push('  journal = {' + it.venue + '}');
+    if (it.year) f.push('  year = {' + it.year + '}');
+    if (it.doi) f.push('  doi = {' + it.doi + '}');
+    if (it.url) f.push('  url = {' + it.url + '}');
+    f.push('  note = {' + [srcLabel[it.src]].concat((it.also || []).map(s => srcLabel[s])).join(' + ') + '}');
+    return '@article{' + bibKey(it, i) + ',\n' + f.join(',\n') + '\n}';
+  }).join('\n\n');
+  download('biology-search_' + (state.q || 'result') + '.bib', bib, 'text/plain');
+}
+
+/* ============================================================
+   8. 設定の保存・復元とイベント
+   ============================================================ */
+function saveSettings() {
+  store.set('is:sources', srcOn);
+  store.set('is:cfg', {
+    mailto: $('#mailto').value.trim(), proxy: $('#proxyUrl').value.trim(),
+    useProxy: $('#useProxy').checked, oa: $('#fOA').checked,
+    sort: $('#sortBy').value, per: $('#perSource').value
+  });
+}
+function loadSettings() {
+  const c = store.get('is:cfg', {});
+  if (c.mailto) $('#mailto').value = c.mailto;
+  if (c.proxy) $('#proxyUrl').value = c.proxy;
+  $('#useProxy').checked = !!c.useProxy;
+  if (CONFIG.proxyUrl) {
+    if (!$('#proxyUrl').value) $('#proxyUrl').value = CONFIG.proxyUrl;
+    if (typeof c.useProxy !== 'boolean') $('#useProxy').checked = true;
+    const ph = $('#proxyHint');
+    if (ph) ph.textContent = 'このサイト専用の中継サーバーを用意しているため、そのままお使いいただけます。中継されるのは検索語と検索結果だけで、閲覧の記録は保存していません。';
+  }
+  if (typeof c.oa === 'boolean') $('#fOA').checked = c.oa;
+  if (c.sort) $('#sortBy').value = c.sort;
+  if (c.per) $('#perSource').value = c.per;
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  loadSettings();
+  renderHistory();
+  renderSources();
+  renderExternal();
+  renderAll();
+  initGoogleCse();
+
+  $('#searchForm').addEventListener('submit', e => { e.preventDefault(); runSearch($('#q').value); });
+  $('#btnWebDialog').addEventListener('click', () => openWebDialog('web'));
+  $$('.mobile-quick [data-quick-search]').forEach(b => b.addEventListener('click', () => openQuickSearch(b.dataset.quickSearch)));
+  $('#webDialogClose').addEventListener('click', closeWebDialog);
+  $('#searchSheetClose').addEventListener('click', closeSearchSheet);
+  $('#mobileSearchFab').addEventListener('click', openSearchSheet);
+  $('#mobileExtLinks').addEventListener('click', e => {
+    if (e.target.closest('a')) {
+      rememberSearch($('#q').value.trim() || state.q);
+      closeSearchSheet();
+    }
+  });
+  $('#extLinks').addEventListener('click', e => {
+    if (e.target.closest('a')) rememberSearch($('#q').value.trim() || state.q);
+  });
+  $('#historyList').addEventListener('click', e => {
+    const remove = e.target.closest('[data-history-remove]');
+    if (remove) { removeHistory(remove.dataset.historyRemove); return; }
+    const search = e.target.closest('[data-history-search]');
+    if (search) runSearch(search.dataset.historySearch);
+  });
+  $('#historyClear').addEventListener('click', () => {
+    if (!searchHistory.length || !window.confirm('検索履歴をすべて削除しますか？')) return;
+    searchHistory = [];
+    store.set(HISTORY_KEY, searchHistory);
+    renderHistory();
+  });
+  $('#webModeButtons').addEventListener('click', e => {
+    const b = e.target.closest('[data-web-mode]');
+    if (b) executeGoogleCse(b.dataset.webMode);
+  });
+  $('#webPopupButtons').addEventListener('click', e => {
+    const b = e.target.closest('[data-popup-search]');
+    if (b) openExternalPopup(b.dataset.popupSearch);
+  });
+  $('#webDialog').addEventListener('close', () => document.body.classList.remove('dialog-open'));
+  $('#webDialog').addEventListener('click', e => {
+    if (e.target !== e.currentTarget) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeWebDialog();
+  });
+  $('#searchSheet').addEventListener('close', () => document.body.classList.remove('dialog-open'));
+  $('#searchSheet').addEventListener('click', e => {
+    if (e.target !== e.currentTarget) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeSearchSheet();
+  });
+  const updateMobileFab = () => {
+    const mobile = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+    $('#mobileSearchFab').classList.toggle('visible', mobile && window.scrollY > 360 && !$('#searchSheet').open && !$('#webDialog').open);
+  };
+  window.addEventListener('scroll', updateMobileFab, { passive: true });
+  window.addEventListener('resize', updateMobileFab);
+  $('#searchSheet').addEventListener('close', updateMobileFab);
+  $('#webDialog').addEventListener('close', updateMobileFab);
+  updateMobileFab();
+  $$('.examples button').forEach(b => b.addEventListener('click', () => runSearch(b.dataset.ex)));
+
+  $('#q').addEventListener('input', () => {
+    clearTimeout(sugTimer);
+    const v = $('#q').value;
+    sugTimer = setTimeout(() => suggest(v), 450);
+  });
+  $('#suggestChips').addEventListener('click', e => {
+    const c = e.target.closest('.chip');
+    if (c) runSearch(c.dataset.q);
+  });
+
+  $('#sourceToggles').addEventListener('change', e => {
+    const k = e.target.dataset.src;
+    if (!k) return;
+    srcOn[k] = e.target.checked;
+    saveSettings(); renderSources();
+    if (state.searched && e.target.checked) runSearch(state.q);
+    else renderAll();
+  });
+
+  ['#fOA', '#sortBy', '#perSource', '#fFrom', '#fTo'].forEach(sel => {
+    $(sel).addEventListener('change', () => {
+      saveSettings();
+      const needRefetch = ['#sortBy', '#perSource', '#fFrom', '#fTo'].indexOf(sel) >= 0;
+      if (state.searched && needRefetch) runSearch(state.q); else renderAll();
+    });
+  });
+  $('#useProxy').addEventListener('change', saveSettings);
+  $('#proxyUrl').addEventListener('change', saveSettings);
+  $('#mailto').addEventListener('change', saveSettings);
+
+  $('#tabs').addEventListener('click', e => {
+    const t = e.target.closest('.tab');
+    if (!t) return;
+    state.tab = t.dataset.tab; renderAll();
+  });
+
+  $('#cards').addEventListener('click', e => {
+    const f = e.target.closest('.fav');
+    if (f) { toggleFav(f.dataset.fav); return; }
+    const m = e.target.closest('.more');
+    if (m) {
+      const p = m.previousElementSibling;
+      p.classList.toggle('open');
+      m.textContent = p.classList.contains('open') ? '閉じる' : '続きを読む';
+    }
+  });
+
+  $('#btnShare').addEventListener('click', async () => {
+    if (!state.searched) { alert('先にキーワードで検索してください。'); return; }
+    const base = (location.protocol === 'file:') ? CONFIG.siteUrl : location.href.split('#')[0];
+    const link = base + '#q=' + encodeURIComponent(state.q);
+    const btn = $('#btnShare'), old = btn.textContent;
+    try {
+      if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { await navigator.share({ title: '生物情報サーチ：' + state.q, url: link }); return; }
+      await navigator.clipboard.writeText(link);
+      btn.textContent = 'コピーしました';
+    } catch (e) {
+      window.prompt('この検索結果のリンクです（コピーしてお使いください）', link);
+      return;
+    }
+    setTimeout(() => { btn.textContent = old; }, 1600);
+  });
+  $('#btnCsv').addEventListener('click', toCSV);
+  $('#btnBib').addEventListener('click', toBib);
+  $('#btnFavExport').addEventListener('click', () => {
+    const n = Object.keys(state.favs).length;
+    if (!n) { alert('お気に入りがまだありません。カード右上の☆を押すと追加できます。'); return; }
+    download('biology-search_favorites.json', JSON.stringify(state.favs, null, 2), 'application/json');
+  });
+  $('#btnFavImport').addEventListener('click', () => $('#favFile').click());
+  $('#favFile').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const j = JSON.parse(r.result);
+        Object.keys(j).forEach(k => { state.favs[k] = j[k]; });
+        store.set('is:favs', state.favs);
+        state.tab = 'fav'; renderAll();
+      } catch (err) { alert('読み込めませんでした：' + err.message); }
+    };
+    r.readAsText(f);
+    e.target.value = '';
+  });
+
+  const h = decodeURIComponent((location.hash || '').replace(/^#q=/, ''));
+  if (h && location.hash.indexOf('#q=') === 0) runSearch(h);
+});
+})();
+</script>
+</body>
+</html>

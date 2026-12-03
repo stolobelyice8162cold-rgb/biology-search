@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このサイトについて｜生物情報サーチ</title>
+<meta name="description" content="生物情報サーチのデータ出典、外部検索、ライセンス、プライバシー、免責事項についてのご案内です。">
+<meta name="theme-color" content="#3f7d3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f7f3; --panel:#ffffff; --ink:#1d2418; --muted:#67715e;
+  --line:#dfe3d8; --accent:#3f7d3a; --chip:#eef2e6;
+  --shadow:0 1px 2px rgba(29,36,24,.06),0 8px 24px rgba(29,36,24,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14170f;--panel:#1c2016;--ink:#e8ece0;--muted:#9aa68c;--line:#333a28;--accent:#8fc26a;--chip:#262c1b;
+        --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);}
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);line-height:1.85;font-size:15px;
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,-apple-system,sans-serif;
+}
+a{color:var(--accent)}
+header{background:linear-gradient(160deg,var(--accent) 0%,#2b5c2a 70%);color:#fff;padding:22px 0}
+@media (prefers-color-scheme: dark){header{background:linear-gradient(160deg,#2c4420 0%,#171c10 75%)}}
+header a{color:#fff;opacity:.9;font-size:13px;text-decoration:none}
+header a:hover{text-decoration:underline}
+header h1{font-size:20px;margin:6px 0 0}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+main{padding:8px 0 60px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:20px 24px;margin:20px 0}
+h2{font-size:17px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--chip)}
+h3{font-size:14px;margin:18px 0 4px}
+p,li{font-size:14.5px}
+ul{padding-left:1.3em}
+li{margin:5px 0}
+.tablewrap{overflow-x:auto;margin-top:8px}
+table{width:100%;min-width:520px;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.6}
+th{background:var(--chip);font-weight:700}
+.fill{background:#fff4d6;padding:0 5px;border-radius:4px;color:#7a5a10;font-weight:700}
+@media (prefers-color-scheme: dark){.fill{background:#3a3016;color:#e6c46a}}
+.note{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="index.html">← 検索ページにもどる</a>
+    <h1>このサイトについて</h1>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+<section>
+  <h2>生物情報サーチとは</h2>
+  <p>キーワードをひとつ入力するだけで、昆虫、鳥類、哺乳類、魚類、植物、菌類などの情報を複数のデータベースから同時に集めて表示する検索サイトです。論文、分類と分布、野外の観察写真、百科事典の記述を、ひとつの画面で見比べられます。</p>
+  <p>Google一般Web、公的機関、大学、PDFの検索結果は、任意設定によりサイト内の小窓へ表示できます。Google ScholarとBraveはPCでは別ブラウザの小窓、スマートフォンでは新しいタブで開きます。X、Instagram、YouTubeなどにも入力語を引き継げます。iNaturalistで和名と学名の対応が見つかった場合は、両方を含む検索式へ自動的に展開します。</p>
+</section>
+
+<section>
+  <h2>データの出典</h2>
+  <p>検索結果は、以下のサービスが公開しているAPIから取得しています。データの内容と正確性は各提供元に帰属します。</p>
+  <div class="tablewrap"><table>
+    <tr><th>提供元</th><th>取得している情報</th><th>ライセンス・利用条件</th></tr>
+    <tr><td><a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a></td><td>論文の書誌情報・要旨・被引用数</td><td>CC0（パブリックドメイン）</td></tr>
+    <tr><td><a href="https://www.crossref.org/" target="_blank" rel="noopener">Crossref</a></td><td>DOI登録された論文の書誌情報</td><td>メタデータは自由に利用可</td></tr>
+    <tr><td><a href="https://europepmc.org/" target="_blank" rel="noopener">Europe PMC</a></td><td>生命科学分野の論文・要旨</td><td><a href="https://europepmc.org/Help#directlinking" target="_blank" rel="noopener">利用規約</a>に従い表示</td></tr>
+    <tr><td><a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF</a></td><td>学名・分類階層・分布記録件数</td><td>出典表示が必要（本ページで表示）</td></tr>
+    <tr><td><a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a></td><td>観察記録と写真</td><td>写真は各投稿者の著作物。CC等のライセンスと撮影者名をカードに表示しています</td></tr>
+    <tr><td><a href="https://ja.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></td><td>記事の冒頭要約・画像</td><td>CC BY-SA 4.0（記事へのリンクを併記）</td></tr>
+  </table></div>
+  <p class="note">Google、Google Scholar、Brave、DuckDuckGo、政府・大学サイト検索、PDF検索、X、Instagram、YouTubeなどは、キーワードを引き継ぐ検索リンクです。結果の内容は当サイトへ取り込まず、CSV・BibTeXにも含めません。J-STAGEとCiNii Researchのみ、任意の中継サーバーを設定した場合に一覧へ取り込めます。</p>
+
+  <h3>Google埋め込み検索について</h3>
+  <p>運営者が無料の Google Programmable Search Engine を設定した場合、Googleの検索結果をモーダル小窓へ表示できます。一般Web、go.jp、ac.jp、PDFを小窓内で切り替えられます。この結果は当サイトの共通形式へ変換せず、CSV・BibTeXには含めません。表示内容と広告の有無はGoogle側の仕様に従います。</p>
+
+  <h3>写真の扱いについて</h3>
+  <p>観察写真は iNaturalist の投稿者が定めたライセンスのもとで表示しています。写真を転載・二次利用される場合は、必ず各観察ページを開き、そこに記載されたライセンスと撮影者を確認してください。当サイトは写真の権利を持っていません。</p>
+</section>
+
+<section>
+  <h2>プライバシー</h2>
+  <ul>
+    <li>検索履歴は、再検索しやすくするため、お使いの端末のブラウザ内に最新30件まで保存されます。サイト運営者には送られません。</li>
+    <li>入力されたキーワードは、検索のためにブラウザから各データベース（OpenAlex、Crossref、Europe PMC、GBIF、iNaturalist、Wikipedia）へ直接送信されます。各社の取り扱いは、それぞれのプライバシーポリシーに従います。</li>
+    <li>検索履歴、お気に入り、表示設定、メールアドレス欄の内容は、お使いの端末のブラウザ内（ローカルストレージ）にのみ保存されます。当サイトから読み取ることはできません。ブラウザの閲覧データを消去すると失われます。</li>
+    <li>詳細設定で「中継サーバー」を有効にした場合、その中継先にも検索語が送信されます。</li>
+    <li>外部検索ボタンを押すと、検索語が移動先の検索サービスへ送信されます。Google埋め込み検索を設定している場合は、ページ内検索の実行時にもGoogleへ検索語が送信されます。</li>
+    <li>Cookie は使用していません。アクセス解析は導入して<span class="fill">いません</span>。<span class="note">（導入する場合はこの行を書き換えてください）</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>ご利用にあたって</h2>
+  <ul>
+    <li>表示される情報は各データベースの内容をそのまま示したものです。学名や分類は改訂されることがあり、また分布記録には同定の誤りが含まれる場合があります。研究や公的な手続きにお使いの際は、必ず元の文献・原記載にあたってご確認ください。</li>
+    <li>論文の本文の閲覧可否は、各出版社の条件によります。「全文あり」と表示されるものは、提供元が公開していると示しているものです。</li>
+    <li>当サイトの利用によって生じた損害について、運営者は責任を負いかねます。</li>
+    <li>各データベースへの過度な負荷を避けるため、短時間に自動で大量の検索を行うことはご遠慮ください。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>運営者・お問い合わせ</h2>
+  <p>運営：<span class="fill">（お名前またはサイト名を記入してください）</span><br>
+     連絡先：<span class="fill">（メールアドレスや連絡フォームのURLを記入してください）</span></p>
+  <p class="note">掲載内容についてのご指摘、追加してほしいデータベースのご要望などがありましたらお知らせください。</p>
+</section>
+
+</main>
+<footer>
+  <p>生物情報サーチ　｜　<a href="index.html">検索ページ</a></p>
+</footer>
+</div>
+</body>
+</html>
